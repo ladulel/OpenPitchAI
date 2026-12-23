@@ -1,0 +1,457 @@
+{
+  "version": 1,
+  "_note": "Shared help copy. Android copies this file into its assets at build time (app/build.gradle.kts, task copyHelpContent) and HelpContentTest checks it. Plain coaching language, 2-3 sentences per item. Every claim was checked against the app code; change the app and this file together. illustration is a key from HelpArt; trySample is a key from HelpSamples (null = no Try it button).",
+  "_webNote": "Web overrides. Android's loader (Help.kt, ignoreUnknownKeys) ignores unknown keys, so the web app adds its own wording here and the Android-facing text above stays untouched. welcome[].web = {title?, body}; topics[].items[].web = {heading?, text}; topics[].web = {summary?, keywords? (added to the search), extraItems? (web-only items shown after the others)}. Where an item has no web entry, the shared text is shown as it is. The web checks for these fields are in web/test/help.test.ts.",
+  "support": {
+    "_note": "Added 2026-12-17. 'Support Future Stars': the same words on web and Android. Android's loader ignores keys it does not know. OpenPitchAI stays free, nothing is gated. The link opens the charity's own page in the browser; the app sends nothing and has no payment code. Show nothing of this when the donate link is empty.",
+    "title": "Support Future Stars",
+    "aboutTitle": "About OpenPitchAI",
+    "about": "OpenPitchAI is free and open source, made by Future Stars, a youth football charity in Juba, South Sudan.",
+    "aboutLink": "Support Future Stars",
+    "note": "OpenPitchAI is free, made by Future Stars, a youth football charity in Juba. If it helps your team, consider supporting us.",
+    "supportButton": "Support",
+    "notNowButton": "Not now",
+    "dontShowAgain": "Don't show again",
+    "defaultUrl": "https://futurestarsjuba.org/donate/",
+    "firstUseGraceDays": 3,
+    "minDaysBetweenNotes": 30
+  },
+  "welcome": [
+    {
+      "id": "draw",
+      "title": "Draw a drill",
+      "body": "Pick Home, Away, Cone or Ball, then tap the pitch. Drag to draw passes, runs and plain lines.",
+      "illustration": "drawing",
+      "web": {
+        "body": "Pick Home, Away, Cone or Ball, then click or tap the pitch. Drag to draw passes, runs and plain lines."
+      }
+    },
+    {
+      "id": "plan",
+      "title": "Plan a session",
+      "body": "Put drills into slots, set the minutes for each, and see the whole practice add up.",
+      "illustration": "session"
+    },
+    {
+      "id": "share",
+      "title": "Share with your team",
+      "body": "Invite coaches with a QR code and share drills. It is end-to-end encrypted, and your own work stays yours.",
+      "illustration": "teams"
+    }
+  ],
+  "topics": [
+    {
+      "id": "getting-started",
+      "title": "Getting started",
+      "summary": "Your first drill in a minute.",
+      "illustration": "start",
+      "trySample": null,
+      "keywords": ["begin", "first", "new", "library", "free", "account"],
+      "items": [
+        {
+          "heading": "Start with a drill or a session",
+          "text": "On the start screen, tap New exercise to sketch one drill on a blank pitch, or New session to plan a whole practice slot by slot. Everything is saved on your phone as you work, so there is no Save button.",
+          "web": {
+            "text": "On the start screen, choose New exercise to sketch one drill on a blank pitch, or New session to plan a whole practice slot by slot. Everything is saved in this browser as you work, so there is no Save button."
+          }
+        },
+        {
+          "heading": "Your library",
+          "text": "The Library lists what you have made, newest first. Use All, Sessions, Exercises and Team to filter it, and the menu on a card to share the file or delete it. If you delete something by mistake, tap Undo on the message at the bottom.",
+          "web": {
+            "text": "The Library lists what you have made, newest first. Use All, Sessions and Exercises to filter it, and the menu on a row to export the file or delete it. If you delete something by mistake, choose Undo on the message at the bottom."
+          }
+        },
+        {
+          "heading": "Free, with no account",
+          "text": "OpenPitchAI is free and open source. There are no accounts and no ads, and your drills stay on your phone unless you share them.",
+          "web": {
+            "text": "OpenPitchAI is free and open source. There are no accounts and no ads, and your drills stay in this browser on this device unless you share them with a team or link another device. Once the page has loaded it also works offline, and most browsers let you install it like an app."
+          }
+        }
+      ]
+    },
+    {
+      "id": "drawing",
+      "title": "Drawing",
+      "summary": "Players, ball, cones, goals and lines.",
+      "illustration": "drawing",
+      "trySample": "drawing-rondo",
+      "keywords": ["player", "ball", "cone", "goal", "pass", "run", "dribble", "shot", "line", "arrow", "bend", "snap", "number", "zone", "text", "label", "offside"],
+      "items": [
+        {
+          "heading": "Players",
+          "text": "Tap Home, Away, Neutral or GK on the bar at the bottom, then tap the pitch to put a player down. To choose the exact spot, press and drag instead: the player lands where you lift your finger.",
+          "web": {
+            "text": "Choose Home, Away, Neutral or GK in the tool bar, then click or tap the pitch to put a player down. To choose the exact spot, press and drag instead: the player lands where you let go. On a keyboard, H, A, N and K pick the same tools, and a right-click on the grass (press and hold on a touch screen) opens a quick-place wheel."
+          }
+        },
+        {
+          "heading": "Ball, cones and goals",
+          "text": "Cone and Ball have their own buttons. With Cone chosen, drag across the pitch to lay out a whole box of cones at once. Gear holds goals, mini goals, discs, mannequins, poles, hurdles, ladders, rebounders and a coach figure. A ball dropped next to a player sticks to their feet and moves with them."
+        },
+        {
+          "heading": "Lines",
+          "text": "Tap the Pass button and the choices appear above the bar: Line, Dashed line, Pass, Run, Dribble, Shot and Counter. Drag on the pitch from where the line starts to where it ends. Pass, Run, Dribble, Shot and Counter have arrowheads. Line and Dashed line are plain markings with none, useful for a boundary, a gate or an offside line.",
+          "web": {
+            "text": "Choose Pass in the tool bar (key P, or L for a plain line) and the choices appear in a tray beside the tools: Line, Dashed line, Pass, Run, Dribble, Shot and Counter. Drag on the pitch from where the line starts to where it ends. Pass, Run, Dribble, Shot and Counter have arrowheads. Line and Dashed line are plain markings with none, useful for a boundary, a gate or an offside line."
+          }
+        },
+        {
+          "heading": "Snapping and bending",
+          "text": "A line you draw snaps to level, upright or 45 degrees when you are within a few degrees of it, and a faint guide shows when it has. A diagonal you meant stays exactly as you drew it. To bend an arrow, drag the dot in its middle."
+        },
+        {
+          "heading": "Numbering",
+          "text": "Switch on 1-2-3 next to the line choices and each new line gets the next number, so a passing pattern reads in order. Switch it off for lines you do not want numbered."
+        },
+        {
+          "heading": "Zones and text",
+          "text": "The Zone button draws a box or an ellipse to mark an area, and Text drops a label anywhere on the grass. Tap an existing label to edit it.",
+          "web": {
+            "text": "The Zone button draws a box or an ellipse to mark an area, and Text drops a label anywhere on the grass. Select an existing label, then choose Edit (or press Enter) to change it."
+          }
+        }
+      ]
+    },
+    {
+      "id": "editing",
+      "title": "Editing",
+      "summary": "Select, move, turn, copy, delete and undo.",
+      "illustration": "editing",
+      "trySample": "editing-possession",
+      "keywords": ["select", "move", "drag", "rotate", "turn", "resize", "bigger", "smaller", "copy", "duplicate", "multi", "delete", "trash", "eraser", "clear", "undo", "redo", "lock", "zoom"],
+      "items": [
+        {
+          "heading": "Select and move",
+          "text": "Tap Move, then tap an item to select it and drag to move it. Drag across empty grass to draw a box around several items, or turn on Select several and tap them one by one. Pressing and holding an item also adds it to the selection.",
+          "web": {
+            "text": "Choose Move (key V), then click or tap an item to select it and drag to move it. Drag across empty grass to draw a box around several items, or turn on Select several and click them one by one. Holding Shift while you click, or pressing and holding an item on a touch screen, also adds it to the selection."
+          }
+        },
+        {
+          "heading": "Turn and resize",
+          "text": "Twist two fingers on a selected item to turn it. When something is selected, a bar appears with the actions that fit it, such as Turn, Smaller, Bigger and Colour. Pinching on its own zooms the pitch.",
+          "web": {
+            "text": "When something is selected, a bar appears with the actions that fit it, such as Turn, Smaller, Bigger and Colour. On a touch screen you can also twist two fingers on a selected item to turn it, and pinch to zoom the pitch. With a mouse, turn with the [ and ] keys and zoom with the wheel or the + and - keys."
+          }
+        },
+        {
+          "heading": "Copy and delete",
+          "text": "Copy on the selection bar makes a duplicate. Delete removes the selection, and so does dragging an item down onto the trash that appears while you drag. The Eraser removes whatever you tap or swipe across.",
+          "web": {
+            "text": "Copy on the selection bar makes a duplicate, and Delete or Backspace removes the selection. Dragging an item down onto the trash that appears while you drag deletes it too. The Eraser removes whatever you click or swipe across."
+          }
+        },
+        {
+          "heading": "Clear pitch",
+          "text": "Clear pitch, at the right of the bar under the title, empties the whole pitch in one tap. Undo brings it all back.",
+          "web": {
+            "text": "Clear, in the bar beside the title, empties the whole pitch in one click. Undo brings it all back."
+          }
+        },
+        {
+          "heading": "Undo and redo",
+          "text": "Undo and Redo are in the top bar and cover every change. Messages such as Deleted and Pitch cleared also carry an Undo button for a few seconds.",
+          "web": {
+            "text": "Undo and Redo are in the top bar and cover every change; Ctrl+Z and Ctrl+Shift+Z do the same on a keyboard (Cmd on a Mac). Messages such as Deleted and Pitch cleared also carry an Undo button for a few seconds."
+          }
+        },
+        {
+          "heading": "Lock a zone",
+          "text": "Select a zone and tap Lock so you can drag players around inside it without moving the zone. Double-tap a zone to lock or unlock it, and double-tap a line to cycle its style.",
+          "web": {
+            "text": "Select a zone and choose Lock so you can drag players around inside it without moving the zone. Double-click or double-tap a zone to lock or unlock it, and double-click or double-tap a line to cycle its style."
+          }
+        }
+      ],
+      "web": {
+        "extraItems": [
+          {
+            "heading": "Keyboard shortcuts",
+            "text": "On a computer, press ? in the editor to see every shortcut. Tools have letter keys, for example H for Home, C for Cone, P for Pass and L for the plain Line, and T tidies the layout. Arrow keys nudge the selection, and 0 fits the pitch back to the screen."
+          }
+        ],
+        "keywords": ["keyboard", "shortcut", "mouse", "wheel", "shift"]
+      }
+    },
+    {
+      "id": "pitch",
+      "title": "The pitch",
+      "summary": "Format, direction, guides and item size.",
+      "illustration": "pitch",
+      "trySample": null,
+      "keywords": ["horizontal", "vertical", "full", "half", "preset", "format", "11v11", "9v9", "7v7", "yards", "metres", "meters", "mirror", "thirds", "channels", "size", "floating", "docked", "landscape", "left-handed"],
+      "items": [
+        {
+          "heading": "Format",
+          "text": "Tap the pitch button in the bar under the title to open Pitch. Choose 11v11 full pitch, Half pitch, Build-up third, Set-piece box, 9v9 pitch, 7v7 pitch, Penalty box or Blank grass.",
+          "web": {
+            "text": "Click or tap the pitch button in the bar under the title to open Pitch. Choose 11v11, Half pitch, Build-up third, Set-piece box, 9v9, 7v7, Penalty box or Blank grass. Items keep their real size when you switch."
+          }
+        },
+        {
+          "heading": "Direction",
+          "text": "Horizontal and Vertical turn the pitch, and everything on it turns too. A new empty pitch picks the direction that fills your screen best."
+        },
+        {
+          "heading": "Guides and mirror",
+          "text": "5 channels and Thirds draw guide lines over the grass. The two Mirror buttons flip the whole drill left to right or top to bottom."
+        },
+        {
+          "heading": "Yards or metres",
+          "text": "The yards and metres switch in the bar under the title sets which units sizes are shown in. Items and the pitch keep their real size when you switch."
+        },
+        {
+          "heading": "Item size",
+          "text": "Small, Medium and Large change how big players, cones and balls look on this phone. Only the drawing changes: your drills and exports keep their layout.",
+          "web": {
+            "text": "Small, Medium and Large change how big players, cones and balls look on this screen. Only the drawing changes: your drills and exports keep their layout."
+          }
+        },
+        {
+          "heading": "Docked or floating tools",
+          "text": "In the three-dot menu, Floating tools lets the pitch run underneath the bars. On a wide screen the tools split into two rails, and Left-handed rails swaps the sides."
+        }
+      ]
+    },
+    {
+      "id": "tidy",
+      "title": "Keeping it tidy",
+      "summary": "Straighten a layout and set colours.",
+      "illustration": "tidy",
+      "trySample": "tidy-messy",
+      "keywords": ["tidy", "straighten", "align", "colour", "color", "kit", "bibs", "jumbled", "spacing", "crowded"],
+      "items": [
+        {
+          "heading": "Tidy layout",
+          "text": "Tidy layout, in the three-dot menu, lines up cones and players that are nearly in a row, evens out the gaps between cones, reconnects arrows to the players they belong to and brings anything that wandered off back onto the pitch. It only moves what is nearly right, and Undo puts it back.",
+          "web": {
+            "text": "Tidy layout, in the three-dot menu (or press T), lines up cones and players that are nearly in a row, evens out the gaps between cones, reconnects arrows to the players they belong to and brings anything that wandered off back onto the pitch. It only moves what is nearly right, and Undo puts it back."
+          }
+        },
+        {
+          "heading": "Plain lines stay put",
+          "text": "A plain Line is a marking, not a pass, so Tidy never hooks it to a player. Your boundaries and offside lines stay exactly where you drew them."
+        },
+        {
+          "heading": "Never jumbled",
+          "text": "Drills the Co-Coach draws keep players apart so markers do not pile up. If the area is too small for the number of players, it tells you instead of cramming them in.",
+          "web": {
+            "text": "Tidy also keeps players apart, so markers do not pile up. If the area is too small for the number of players, it tells you instead of cramming them in."
+          }
+        },
+        {
+          "heading": "Colours",
+          "text": "Select an item and tap Colour to recolour it. Cone colours are in the Cone options (orange, yellow, blue and red), and kit colours for Home, Away, Neutral and GK are in the Pitch sheet. Each kind of line remembers the colour you used last.",
+          "web": {
+            "text": "Select an item and choose Colour to recolour it. Cone colours are in the Cone options (orange, yellow, blue and red), and kit colours for Home, Away, Neutral and GK are in the Pitch sheet. Each kind of line remembers the colour you used last."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sessions",
+      "title": "Sessions",
+      "summary": "Slots, timing, age groups and intensity.",
+      "illustration": "session",
+      "trySample": null,
+      "keywords": ["session", "slot", "minutes", "timing", "target", "age", "players", "topic", "intensity", "packing", "debrief", "progression", "reorder"],
+      "items": [
+        {
+          "heading": "Slots",
+          "text": "A session is a list of exercises in slots. Add one by drawing a new exercise, picking one from your library or using Generate with AI. Press and hold a card, then drag it to reorder.",
+          "web": {
+            "text": "A session is a list of exercises in slots. Add one with Add exercise: draw a new exercise or pick one from your library. Drag the grip on a card to reorder it, or use its menu (Move up, Move down) or the arrow keys on the grip."
+          }
+        },
+        {
+          "heading": "Timing",
+          "text": "Each slot has a minutes stepper that moves in 5 minute steps. The header adds them up against a target that starts at 60 minutes and tells you how many minutes are open, that you are right on time, or how far over you are."
+        },
+        {
+          "heading": "Age group, players and topic",
+          "text": "The chips under the title set a date, an age group, the number of players and topic tags. Type your own age group or topic, such as U15 girls, and it is saved and offered again next time."
+        },
+        {
+          "heading": "Intensity",
+          "text": "In Exercise details, mark each exercise Low / technical, Medium / tactical or High / conditioning. The bars in the session header show how the intensity flows through the practice."
+        },
+        {
+          "heading": "Packing list and debrief",
+          "text": "The session lists the cones, balls, goals and bibs it needs, so you can pack the bag. At the bottom, the Debrief box is for what worked and what to change next time."
+        },
+        {
+          "heading": "Progressions",
+          "text": "Progression on a slot copies that exercise next to it. You can then make the next version harder or easier without losing the first."
+        }
+      ]
+    },
+    {
+      "id": "teams",
+      "title": "Teams",
+      "summary": "Share drills with your coaching staff.",
+      "illustration": "teams",
+      "trySample": "teams-buildout",
+      "keywords": ["team", "invite", "qr", "pin", "link", "join", "approve", "deny", "safety", "admin", "reset", "leave", "conflicted", "copy", "devices", "encrypted", "share"],
+      "items": [
+        {
+          "heading": "Create or join",
+          "text": "Tap the two-people button on the start screen. Create a team with a name for it and your own name, or Join with a QR code, a PIN or an invite link.",
+          "web": {
+            "text": "On the start screen, choose Create team with a name for it and your own name, or Join team with a QR code, a PIN or an invite link. The web app can scan a QR code with your camera when the browser allows it, and you can always paste a link or type a PIN."
+          }
+        },
+        {
+          "heading": "Inviting people",
+          "text": "In your team, show a QR code, copy or share the invite link, or show a PIN. Anyone with the code or link can join, so send it only to people you trust.",
+          "web": {
+            "text": "In your team, open the Invite tab to show a QR code, copy or share the invite link, or show a PIN. Anyone with the code or link can join, so send it only to people you trust."
+          }
+        },
+        {
+          "heading": "Approving a PIN and the safety code",
+          "text": "A PIN works once, and you approve who used it. When someone enters it you see their name and a safety code. Check it matches the code on their screen, then tap Approve or Deny. Nothing is sent to them until you approve.",
+          "web": {
+            "text": "A PIN works once, and you approve who used it. When someone enters it you see their name and a safety code. Check it matches the code on their screen, then choose Approve or Deny. Nothing is sent to them until you approve."
+          }
+        },
+        {
+          "heading": "Admin and resetting the invite",
+          "text": "A team has one admin. To hand over, open a member's menu and choose Make admin. The admin cannot simply leave: hand over first, or delete the team. Reset invite code replaces the QR code, link and PINs, so old ones stop working.",
+          "web": {
+            "text": "A team has one admin. To hand over, open a member's menu in Coaches and choose Make admin. The admin cannot simply leave: hand over first, or delete the team. Reset invite replaces the QR code, link and PINs, so old ones stop working."
+          }
+        },
+        {
+          "heading": "Sharing and copies",
+          "text": "Share from my library puts a session or exercise into the team. Everyone keeps their own work, and a team item opens read-only for everyone but its author. Copy to my work gives you an editable copy of your own."
+        },
+        {
+          "heading": "Conflicted copies",
+          "text": "If two devices change the same item while offline, the version that loses is kept as your own copy marked (conflicted copy). Nothing is lost, and you can compare the two and keep the one you want."
+        },
+        {
+          "heading": "Your devices",
+          "text": "Teams and devices also links your phone to the web app or another phone so they share one library. Everything between devices and teams is end-to-end encrypted.",
+          "web": {
+            "text": "Your devices, on the start screen, links this browser to your phone or another computer so they share one library. Everything between devices and teams is end-to-end encrypted."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cocoach",
+      "title": "Co-Coach",
+      "summary": "The assistant that draws and edits for you.",
+      "illustration": "cocoach",
+      "trySample": null,
+      "keywords": ["ai", "assistant", "offline", "agent", "key", "openai", "gemini", "claude", "ollama", "openrouter", "prompt", "generate", "game model"],
+      "items": [
+        {
+          "heading": "What it does",
+          "text": "Co-Coach is the bar at the bottom of the editor. Describe a drill or a change and it shows a preview first, which you can accept, reject or save as a progression.",
+          "web": {
+            "text": "Co-Coach is the assistant bar at the bottom of the editor in the Android app. It is in the Android app only for now, so there is nothing to switch on in the web app. A drill it draws on your phone appears here once your devices are linked."
+          }
+        },
+        {
+          "heading": "The offline engine",
+          "text": "With nothing connected, the offline engine works on your phone with no key and no internet. It draws rondos, passing ladders, small-sided games, build-outs and finishing drills, and edits what is on the pitch.",
+          "web": {
+            "text": "In the Android app, with nothing connected, the offline engine works with no key and no internet. It draws rondos, passing ladders, small-sided games, build-outs and finishing drills, and edits what is on the pitch."
+          }
+        },
+        {
+          "heading": "Connecting your own AI",
+          "text": "Choose Connect agent in the three-dot menu, pick a provider such as OpenRouter, Google Gemini, Anthropic Claude, OpenAI or Ollama on your own network, and paste your key. The key stays encrypted on your phone, is never put in exports and is only sent to the provider you picked.",
+          "web": {
+            "text": "On Android you can connect your own provider, such as OpenRouter, Google Gemini, Anthropic Claude, OpenAI or Ollama, and the key stays on that phone. The web app has no key fields and sends nothing to any AI provider."
+          }
+        },
+        {
+          "heading": "Things to try",
+          "text": "Type 6v3 rondo, 20x20 yards. Then try add a dashed offside line, add 2 defenders or tidy it up. Your club game model, written in the Connect agent sheet, is used by the offline engine's answers too.",
+          "web": {
+            "text": "On the web, the tools do the same job by hand. Draw a rondo with cones and players, add a dashed Line for an offside line, and use Tidy layout to straighten it up."
+          }
+        }
+      ],
+      "web": {
+        "summary": "The assistant that draws and edits for you, in the Android app only for now.",
+        "keywords": ["android", "web"]
+      }
+    },
+    {
+      "id": "export",
+      "title": "Export, print, share and backups",
+      "summary": "Get your drills out, and keep them safe.",
+      "illustration": "share",
+      "trySample": null,
+      "keywords": ["export", "print", "pdf", "png", "image", "storyboard", "share", "file", "backup", "restore", "import", "openpitchai"],
+      "items": [
+        {
+          "heading": "Share an exercise",
+          "text": "In the editor's three-dot menu, Share image sends a picture of the pitch and Share .openpitchai file sends the drill itself, which any copy of OpenPitchAI, on a phone or the web, can open. Both go through the share sheet, so you choose where they go.",
+          "web": {
+            "text": "In the editor's three-dot menu, Export image (PNG) saves a picture of the pitch and Export .openpitchai file saves the drill itself, which any copy of OpenPitchAI, on a phone or the web, can open. On a computer both download as files; on a phone they open the share sheet, so you choose where they go."
+          }
+        },
+        {
+          "heading": "Share or print a session",
+          "text": "In a session, the share menu offers a PDF packet, a storyboard image and the .openpitchai file. The PDF has one A4 page per exercise with the diagram and notes. To print it, send it to a printing app or print service from the share sheet. There are no accounts and no watermarks.",
+          "web": {
+            "text": "In a session, the menu offers Print or save as PDF, Export storyboard image and Export .openpitchai file. Printing opens your browser's print dialog with one A4 page per exercise, with the diagram and notes; choose Save as PDF there to keep a file. There are no accounts and no watermarks."
+          }
+        },
+        {
+          "heading": "Opening files",
+          "text": "Open a .openpitchai file from a chat or a file manager and it opens in OpenPitchAI. Anything you receive is checked before it is shown.",
+          "web": {
+            "text": "Open a .openpitchai file with the folder button on the start screen, or drop it anywhere on the window. Where the web app is installed on a computer, opening a file with it works too. Anything you open is checked before it is shown."
+          }
+        },
+        {
+          "heading": "Backups",
+          "text": "Your library is part of Android's app backup when you have that switched on. Team keys, agent keys and Co-Coach chats are left out on purpose, so after a restore you rejoin your teams and enter your keys again. For a copy you control, share the .openpitchai file.",
+          "web": {
+            "text": "Your library lives in this browser's storage on this device, and clearing site data removes it. For a copy you control, export the .openpitchai file, or link your phone so both keep the library. Team keys live in this browser too, so after clearing data you rejoin your teams."
+          }
+        }
+      ]
+    },
+    {
+      "id": "look",
+      "title": "Daylight, Night and the real app",
+      "summary": "Looks, and how to check the app is genuine.",
+      "illustration": "night",
+      "trySample": null,
+      "keywords": ["night", "daylight", "dark", "light", "theme", "about", "fingerprint", "genuine", "signature", "update", "badges", "pawns"],
+      "items": [
+        {
+          "heading": "Daylight and Night",
+          "text": "The moon and sun button on the start screen switches between Daylight Studio and Night Studio, and the editor's three-dot menu has the same switch. Exports always use the Daylight look so they print well."
+        },
+        {
+          "heading": "Players as pawns or badges",
+          "text": "The editor's three-dot menu can show players as badges instead of pawns. Use whichever reads better on your screen."
+        },
+        {
+          "heading": "Is this the real app?",
+          "text": "Open About with the i button on the start screen. It shows the fingerprint of the certificate this copy is signed with. It must match the fingerprint published on the download page, and updates only install over this copy if they carry the same signature.",
+          "web": {
+            "heading": "Is this the real site?",
+            "text": "Check the address bar: use the address your club or the project gave you, over https. The web app has no accounts, no trackers and no third-party requests, and its only traffic is to your own sync relay once you create or join a team. The Android app can also show its signing fingerprint in About."
+          }
+        },
+        {
+          "heading": "Updates",
+          "text": "About can check for updates when you ask. Switch on Check automatically for a daily check; it is off by default and sends nothing about your phone.",
+          "web": {
+            "text": "The web app updates itself. When you are online and a new version has been published, it downloads in the background and is used the next time you open or reload the page."
+          }
+        }
+      ]
+    }
+  ]
+}

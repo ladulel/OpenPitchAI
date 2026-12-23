@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Agent API keys (Keystore-encrypted), agent chats and team sync state (keys and tokens, Keystore-encrypted) never leave
+     the phone through backup or device transfer. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="openpitchai_vault.xml" />
+        <exclude domain="file" path="agent_chats/" />
+        <exclude domain="file" path="sync/" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="openpitchai_vault.xml" />
+        <exclude domain="file" path="agent_chats/" />
+        <exclude domain="file" path="sync/" />
+    </device-transfer>
+</data-extraction-rules>

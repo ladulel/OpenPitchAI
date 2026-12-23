@@ -1,0 +1,15 @@
+{
+  "versionCode": 2,
+  "versionName": "1.1.0",
+  "released": "2027-02-01",
+  "minSdk": 26,
+  "downloadPage": "https://futurestarsjuba.org/openpitchai/",
+  "apkUrl": "https://futurestarsjuba.org/openpitchai/OpenPitchAI-1.1.0.apk",
+  "apkSizeBytes": 31457280,
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "changelog": [
+    "Turn to fit: one tap shows a drawn drill bigger on the current screen.",
+    "Switching pitch size keeps your drill's real size in yards.",
+    "Fixes and small improvements."
+  ]
+}

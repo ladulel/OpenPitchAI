@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">OpenPitchAI</string>
+
+    <!-- In-app guide (the topic copy itself is docs/help-content.json) -->
+    <string name="help_title">How to use</string>
+    <string name="help_open_cd">How to use OpenPitchAI</string>
+    <string name="help_back_cd">Back</string>
+    <string name="help_search_hint">Search the guide</string>
+    <string name="help_search_clear_cd">Clear search</string>
+    <string name="help_no_results">Nothing matches “%1$s”. Try a shorter word.</string>
+    <string name="help_try_it">Try it</string>
+    <string name="help_try_it_note">Opens a sample drill. Nothing you change in it is saved.</string>
+    <string name="help_show_welcome">Show welcome again</string>
+    <string name="help_topic_cd">%1$s. %2$s</string>
+
+    <!-- Welcome cards -->
+    <string name="welcome_skip">Skip</string>
+    <string name="welcome_next">Next</string>
+    <string name="welcome_done">Done</string>
+    <string name="welcome_page_cd">Page %1$d of %2$d</string>
+
+    <!-- Sample drills (Try it) -->
+    <string name="sandbox_label">Sample: changes aren’t saved</string>
+    <string name="sandbox_keep">Keep a copy</string>
+    <string name="sandbox_kept">Saved a copy to your library</string>
+
+    <!-- Editor menu -->
+    <string name="editor_menu_help">How to use</string>
+</resources>

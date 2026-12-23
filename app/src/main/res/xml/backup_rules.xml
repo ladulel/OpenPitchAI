@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Agent API keys are encrypted with an Android Keystore key that cannot leave this phone, and agent chats
+     are personal: neither goes into backups. Team sync state (keys, tokens) is Keystore-encrypted and stays too. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="openpitchai_vault.xml" />
+    <exclude domain="file" path="agent_chats/" />
+        <exclude domain="file" path="sync/" />
+</full-backup-content>

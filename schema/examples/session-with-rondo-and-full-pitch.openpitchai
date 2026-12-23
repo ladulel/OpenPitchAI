@@ -1,0 +1,76 @@
+{
+  "app": "OpenPitchAI",
+  "schemaVersion": 1,
+  "kind": "session",
+  "session": {
+    "id": "s-example-1",
+    "title": "Tuesday build-up",
+    "date": "2026-12-15",
+    "ageGroup": "U14",
+    "playerCount": 12,
+    "topicTags": ["Build-Up", "Possession"],
+    "targetDurationMinutes": 60,
+    "intensity": 5,
+    "debriefNotes": "",
+    "isMatchdayLineup": false,
+    "exercises": [
+      {
+        "id": "ex-rondo-4v2",
+        "title": "4v2 Directional Box Rondo",
+        "durationMinutes": 15,
+        "sets": 6,
+        "repsOrInterval": "90s work / 30s rest",
+        "fieldDimensions": "15 x 15 yds",
+        "intensityLoad": "LOW_TECHNICAL",
+        "rulesAndScoring": "8 consecutive passes = 1 point. Defenders swap out immediately on winning possession.",
+        "graphic": {
+          "pitch": "BLANK_GRASS",
+          "unitsPerYard": 25,
+          "players": [
+            { "id": "h1", "x": 500, "y": 230, "team": "HOME", "label": "2" },
+            { "id": "h2", "x": 770, "y": 500, "team": "HOME", "label": "3" },
+            { "id": "h3", "x": 500, "y": 770, "team": "HOME", "label": "4" },
+            { "id": "h4", "x": 230, "y": 500, "team": "HOME", "label": "5" },
+            { "id": "a1", "x": 420, "y": 430, "team": "AWAY", "label": "9" },
+            { "id": "a2", "x": 580, "y": 570, "team": "AWAY", "label": "10" }
+          ],
+          "equipment": [
+            { "id": "c1", "type": "CONE", "x": 312.5, "y": 312.5 },
+            { "id": "c2", "type": "CONE", "x": 687.5, "y": 312.5 },
+            { "id": "c3", "type": "CONE", "x": 312.5, "y": 687.5 },
+            { "id": "c4", "type": "CONE", "x": 687.5, "y": 687.5 }
+          ],
+          "zones": [
+            { "id": "z1", "x": 312.5, "y": 312.5, "width": 375, "height": 375, "alpha": 0.12, "isLocked": true }
+          ]
+        }
+      },
+      {
+        "id": "ex-full-pitch-shape",
+        "title": "11v11 shape: build out vs a high press",
+        "durationMinutes": 25,
+        "fieldDimensions": "Full pitch 70 x 110 yds",
+        "intensityLoad": "MEDIUM_TACTICAL",
+        "graphic": {
+          "pitch": "FULL_11V11",
+          "isHorizontalPitch": false,
+          "showFieldThirds": true,
+          "unitsPerYard": 9.09,
+          "displayUnit": "YARDS",
+          "players": [
+            { "id": "gk", "x": 500, "y": 930, "team": "GOALKEEPER", "label": "1" },
+            { "id": "d2", "x": 640, "y": 840, "team": "HOME", "label": "2", "linkedUnitId": "back4" },
+            { "id": "d3", "x": 360, "y": 840, "team": "HOME", "label": "3", "linkedUnitId": "back4" },
+            { "id": "d4", "x": 440, "y": 860, "team": "HOME", "label": "4", "linkedUnitId": "back4" },
+            { "id": "d5", "x": 560, "y": 860, "team": "HOME", "label": "5", "linkedUnitId": "back4" },
+            { "id": "f9", "x": 500, "y": 700, "team": "AWAY", "label": "9", "showCoverShadow": true }
+          ],
+          "lines": [
+            { "id": "l1", "style": "SOLID_PASS", "startX": 500, "startY": 930, "endX": 440, "endY": 860, "controlX": 450, "controlY": 905, "sequenceNumber": 1 },
+            { "id": "l2", "style": "DASHED_RUN", "startX": 500, "startY": 700, "endX": 440, "endY": 780, "sequenceNumber": 2 }
+          ]
+        }
+      }
+    ]
+  }
+}

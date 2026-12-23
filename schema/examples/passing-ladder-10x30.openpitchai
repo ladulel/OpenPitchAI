@@ -1,0 +1,60 @@
+{
+  "app": "OpenPitchAI",
+  "schemaVersion": 1,
+  "kind": "exercise",
+  "exercise": {
+    "id": "ex-ladder-10x30",
+    "title": "10x30 Sequential Passing Ladder",
+    "durationMinutes": 12,
+    "sets": 4,
+    "repsOrInterval": "2 mins work / 45s rest",
+    "fieldDimensions": "10 x 30 yds (three 10x10 grids)",
+    "intensityLoad": "LOW_TECHNICAL",
+    "rulesAndScoring": "2-touch limit. The first player passes through each 10-yard gate and follows the pass to the next station.",
+    "coachingPoints": [
+      "Open hips on the half-turn to receive across the body",
+      "Firm back-foot pass to set up the partner's next touch"
+    ],
+    "tags": ["Passing", "Warm-up", "Technical"],
+    "graphic": {
+      "pitch": "BLANK_GRASS",
+      "unitsPerYard": 25,
+      "displayUnit": "YARDS",
+      "homeKit": { "name": "Home", "primaryColorHex": "#2563EB", "secondaryColorHex": "#FFFFFF" },
+      "awayKit": { "name": "Opposition", "primaryColorHex": "#DC2626", "secondaryColorHex": "#FFFFFF" },
+      "players": [
+        { "id": "p4", "x": 500, "y": 965, "team": "HOME", "label": "4" },
+        { "id": "p3", "x": 500, "y": 920, "team": "HOME", "label": "3" },
+        { "id": "p2", "x": 500, "y": 875, "team": "HOME", "label": "2" },
+        { "id": "p5", "x": 500, "y": 625, "team": "HOME", "label": "5" },
+        { "id": "p6", "x": 500, "y": 375, "team": "HOME", "label": "6" },
+        { "id": "p7", "x": 500, "y": 125, "team": "HOME", "label": "7" }
+      ],
+      "equipment": [
+        { "id": "c1", "type": "CONE", "x": 375, "y": 125, "colorHex": "#F97316" },
+        { "id": "c2", "type": "CONE", "x": 625, "y": 125, "colorHex": "#F97316" },
+        { "id": "c3", "type": "CONE", "x": 375, "y": 375, "colorHex": "#F97316" },
+        { "id": "c4", "type": "CONE", "x": 625, "y": 375, "colorHex": "#F97316" },
+        { "id": "c5", "type": "CONE", "x": 375, "y": 625, "colorHex": "#F97316" },
+        { "id": "c6", "type": "CONE", "x": 625, "y": 625, "colorHex": "#F97316" },
+        { "id": "c7", "type": "CONE", "x": 375, "y": 875, "colorHex": "#F97316" },
+        { "id": "c8", "type": "CONE", "x": 625, "y": 875, "colorHex": "#F97316" },
+        { "id": "b1", "type": "BALL", "x": 524, "y": 875, "attachedToPlayerId": "p2" },
+        { "id": "b2", "type": "BALL", "x": 524, "y": 920, "attachedToPlayerId": "p3" }
+      ],
+      "lines": [
+        { "id": "l1", "style": "SOLID_PASS", "startX": 500, "startY": 875, "endX": 500, "endY": 625, "hasArrow": true, "sequenceNumber": 1 },
+        { "id": "l2", "style": "SOLID_PASS", "startX": 500, "startY": 625, "endX": 500, "endY": 375, "hasArrow": true, "sequenceNumber": 2 },
+        { "id": "l3", "style": "SOLID_PASS", "startX": 500, "startY": 375, "endX": 500, "endY": 125, "hasArrow": true, "sequenceNumber": 3 }
+      ],
+      "zones": [
+        { "id": "z1", "shape": "RECTANGLE", "x": 375, "y": 125, "width": 250, "height": 250, "colorHex": "#FFFFFF", "alpha": 0.1, "isLocked": true },
+        { "id": "z2", "shape": "RECTANGLE", "x": 375, "y": 375, "width": 250, "height": 250, "colorHex": "#FACC15", "alpha": 0.1, "isLocked": true },
+        { "id": "z3", "shape": "RECTANGLE", "x": 375, "y": 625, "width": 250, "height": 250, "colorHex": "#FFFFFF", "alpha": 0.1, "isLocked": true }
+      ],
+      "labels": [
+        { "id": "t1", "x": 500, "y": 60, "text": "10 x 30 yds" }
+      ]
+    }
+  }
+}

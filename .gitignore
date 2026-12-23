@@ -1,0 +1,48 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Release signing: never commit the key or its passwords (see docs/RELEASE.md)
+keystore.properties
+*.jks
+*.keystore
+
+# Built output and dependencies (APKs and zips go on GitHub Releases, not in the repository)
+node_modules/
+build/
+/.kotlin/
+*.apk
+*.aab
+/web/dist/
+/web/release/
+/web/test-results/
+/web/playwright-report/
+/relay/release/
+.env
+
+# Local only: IDE settings, private working notes, third-party reference screenshots
+/.idea/
+/HANDOFF_CODER.md
+/OpenPitch_Context.txt
+/OpenPitch_Handoff.txt
+/Examples/
+
+# Test screenshots are regenerated; only the ones the docs show are kept
+/docs/screenshots/*
+!/docs/screenshots/99_cocoach_10v8_accepted_day.png
+!/docs/screenshots/96_cocoach_attacker_1v1_ghost_diff.png
+!/docs/screenshots/62_session_generate_with_ai.png
+!/docs/screenshots/102_cocoach_10v8_night.png
+!/docs/screenshots/139_join_link_fallback_web_join_page.png

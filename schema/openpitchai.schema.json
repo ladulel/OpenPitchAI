@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openpitchai.org/schema/v1/openpitchai.schema.json",
+  "title": "OpenPitchAI file format v1",
+  "description": "Shared by the Android app, the PC web app and AI agents. A file is a session, a single exercise, or a pack of exercises. All coordinates are 0..1000 on both axes (x=500 is the horizontal center). Default scale is 1 yard = 25 units (1 metre = 27.34 units); an exercise may set unitsPerYard so large pitches fit the 0..1000 window.",
+  "oneOf": [
+    { "$ref": "#/$defs/sessionFile" },
+    { "$ref": "#/$defs/exerciseFile" },
+    { "$ref": "#/$defs/packFile" }
+  ],
+  "$defs": {
+    "header": {
+      "type": "object",
+      "properties": {
+        "app": { "const": "OpenPitchAI" },
+        "schemaVersion": { "const": 1 }
+      },
+      "required": ["app", "schemaVersion"]
+    },
+    "sessionFile": {
+      "type": "object",
+      "allOf": [{ "$ref": "#/$defs/header" }],
+      "properties": {
+        "kind": { "const": "session" },
+        "session": { "$ref": "#/$defs/session" }
+      },
+      "required": ["app", "schemaVersion", "kind", "session"]
+    },
+    "exerciseFile": {
+      "type": "object",
+      "allOf": [{ "$ref": "#/$defs/header" }],
+      "properties": {
+        "kind": { "const": "exercise" },
+        "exercise": { "$ref": "#/$defs/exercise" }
+      },
+      "required": ["app", "schemaVersion", "kind", "exercise"]
+    },
+    "packFile": {
+      "type": "object",
+      "allOf": [{ "$ref": "#/$defs/header" }],
+      "properties": {
+        "kind": { "const": "pack" },
+        "pack": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string", "maxLength": 120 },
+            "author": { "type": "string", "maxLength": 120 },
+            "license": { "type": "string", "maxLength": 60 },
+            "description": { "type": "string", "maxLength": 1000 },
+            "exercises": { "type": "array", "items": { "$ref": "#/$defs/exercise" } }
+          },
+          "required": ["name", "exercises"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["app", "schemaVersion", "kind", "pack"]
+    },
+
+    "id": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "hexColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+    "coord": { "type": "number", "minimum": 0, "maximum": 1000 },
+    "angle": { "type": "number", "minimum": -360, "maximum": 360 },
+
+    "session": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "type": "string", "maxLength": 120 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "ageGroup": { "type": "string", "maxLength": 40 },
+        "playerCount": { "type": "integer", "minimum": 1, "maximum": 40 },
+        "topicTags": { "type": "array", "items": { "type": "string", "maxLength": 40 }, "maxItems": 20 },
+        "targetDurationMinutes": { "type": "integer", "minimum": 1, "maximum": 300 },
+        "intensity": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "debriefNotes": { "type": "string", "maxLength": 5000 },
+        "isMatchdayLineup": { "type": "boolean" },
+        "squadRoster": { "type": "array", "items": { "$ref": "#/$defs/squadPlayer" } },
+        "updatedAt": { "type": "string", "format": "date-time", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,9})?Z$", "description": "Optional. Last edit, ISO-8601 UTC (e.g. 2026-12-16T10:00:00.000Z). Used for sync (docs/SYNC_PROTOCOL.md, last-write-wins per item)." },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 64, "description": "Optional. Team member ID of the author of a shared item (docs/SYNC_PROTOCOL.md). Only the author may edit it." },
+        "exercises": { "type": "array", "items": { "$ref": "#/$defs/exercise" } }
+      },
+      "required": ["id", "exercises"],
+      "additionalProperties": false
+    },
+
+    "squadPlayer": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "maxLength": 80 },
+        "number": { "type": "string", "maxLength": 4 },
+        "position": { "type": "string", "maxLength": 12 },
+        "benchOrder": { "type": "integer", "minimum": 0 },
+        "subMinute": { "type": "integer", "minimum": 0, "maximum": 130 }
+      },
+      "required": ["id", "name"],
+      "additionalProperties": false
+    },
+
+    "exercise": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "type": "string", "maxLength": 120 },
+        "durationMinutes": { "type": "integer", "minimum": 1, "maximum": 300 },
+        "sets": { "type": "integer", "minimum": 1, "maximum": 50 },
+        "repsOrInterval": { "type": "string", "maxLength": 200 },
+        "fieldDimensions": { "type": "string", "maxLength": 120 },
+        "intensityLoad": { "enum": ["LOW_TECHNICAL", "MEDIUM_TACTICAL", "HIGH_CONDITIONING"] },
+        "setupNotes": { "type": "string", "maxLength": 3000 },
+        "rulesAndScoring": { "type": "string", "maxLength": 3000 },
+        "coachingPoints": { "type": "array", "items": { "type": "string", "maxLength": 400 }, "maxItems": 30 },
+        "triggers": { "type": "array", "items": { "$ref": "#/$defs/trigger" }, "maxItems": 20 },
+        "tags": { "type": "array", "items": { "type": "string", "maxLength": 40 }, "maxItems": 20 },
+        "parentExerciseId": { "$ref": "#/$defs/id" },
+        "updatedAt": { "type": "string", "format": "date-time", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,9})?Z$", "description": "Optional. Last edit, ISO-8601 UTC (e.g. 2026-12-16T10:00:00.000Z). Used for sync (docs/SYNC_PROTOCOL.md, last-write-wins per item)." },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 64, "description": "Optional. Team member ID of the author of a shared item (docs/SYNC_PROTOCOL.md). Only the author may edit it." },
+        "graphic": { "$ref": "#/$defs/graphic" }
+      },
+      "required": ["id", "graphic"],
+      "additionalProperties": false
+    },
+
+    "trigger": {
+      "type": "object",
+      "properties": {
+        "ifCondition": { "type": "string", "maxLength": 300 },
+        "thenAction": { "type": "string", "maxLength": 300 }
+      },
+      "required": ["ifCondition", "thenAction"],
+      "additionalProperties": false
+    },
+
+    "kit": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 60 },
+        "primaryColorHex": { "$ref": "#/$defs/hexColor" },
+        "secondaryColorHex": { "$ref": "#/$defs/hexColor" },
+        "gkColorHex": { "$ref": "#/$defs/hexColor" }
+      },
+      "required": ["primaryColorHex"],
+      "additionalProperties": false
+    },
+
+    "graphic": {
+      "type": "object",
+      "properties": {
+        "pitch": {
+          "enum": ["FULL_11V11", "HALF_PITCH", "BUILD_UP_THIRD", "SET_PIECE_BOX", "NINE_V_NINE", "SEVEN_V_SEVEN", "PENALTY_BOX", "BLANK_GRASS"]
+        },
+        "isHorizontalPitch": { "type": "boolean" },
+        "showVerticalChannels": { "type": "boolean" },
+        "showFieldThirds": { "type": "boolean" },
+        "unitsPerYard": { "type": "number", "minimum": 4, "maximum": 100, "default": 25 },
+        "displayUnit": { "enum": ["YARDS", "METERS"] },
+        "homeKit": { "$ref": "#/$defs/kit" },
+        "awayKit": { "$ref": "#/$defs/kit" },
+        "neutralKit": { "$ref": "#/$defs/kit" },
+        "players": { "type": "array", "items": { "$ref": "#/$defs/player" } },
+        "equipment": { "type": "array", "items": { "$ref": "#/$defs/equipment" } },
+        "lines": { "type": "array", "items": { "$ref": "#/$defs/line" } },
+        "zones": { "type": "array", "items": { "$ref": "#/$defs/zone" } },
+        "labels": { "type": "array", "items": { "$ref": "#/$defs/label" } }
+      },
+      "required": ["pitch"],
+      "additionalProperties": false
+    },
+
+    "player": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "x": { "$ref": "#/$defs/coord" },
+        "y": { "$ref": "#/$defs/coord" },
+        "team": { "enum": ["HOME", "AWAY", "NEUTRAL", "GOALKEEPER"] },
+        "label": { "type": "string", "maxLength": 12 },
+        "facingAngle": { "$ref": "#/$defs/angle" },
+        "scale": { "type": "number", "minimum": 0.3, "maximum": 3 },
+        "linkedUnitId": { "$ref": "#/$defs/id" },
+        "showCoverShadow": { "type": "boolean" },
+        "showGkAngleArc": { "type": "boolean" },
+        "squadPlayerId": { "$ref": "#/$defs/id" }
+      },
+      "required": ["id", "x", "y", "team", "label"],
+      "additionalProperties": false
+    },
+
+    "equipment": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "type": {
+          "enum": ["BALL", "CONE", "DISC_MARKER", "GOAL_FULL", "GOAL_MINI", "MANNEQUIN", "COACH", "POLE", "HURDLE", "AGILITY_LADDER", "REBOUNDER"]
+        },
+        "x": { "$ref": "#/$defs/coord" },
+        "y": { "$ref": "#/$defs/coord" },
+        "rotation": { "$ref": "#/$defs/angle" },
+        "colorHex": { "$ref": "#/$defs/hexColor" },
+        "scale": { "type": "number", "minimum": 0.3, "maximum": 3 },
+        "attachedToPlayerId": { "$ref": "#/$defs/id" }
+      },
+      "required": ["id", "type", "x", "y"],
+      "additionalProperties": false
+    },
+
+    "line": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "style": { "enum": ["SOLID_PASS", "DASHED_RUN", "SNAKED_DRIBBLE", "TRANSITION_COUNTER", "SHOT"] },
+        "startX": { "$ref": "#/$defs/coord" },
+        "startY": { "$ref": "#/$defs/coord" },
+        "endX": { "$ref": "#/$defs/coord" },
+        "endY": { "$ref": "#/$defs/coord" },
+        "controlX": { "$ref": "#/$defs/coord" },
+        "controlY": { "$ref": "#/$defs/coord" },
+        "hasArrow": { "type": "boolean" },
+        "colorHex": { "$ref": "#/$defs/hexColor" },
+        "strokeWidth": { "type": "number", "minimum": 1, "maximum": 20 },
+        "sequenceNumber": { "type": "integer", "minimum": 1, "maximum": 99 }
+      },
+      "required": ["id", "style", "startX", "startY", "endX", "endY"],
+      "additionalProperties": false
+    },
+
+    "zone": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "shape": { "enum": ["RECTANGLE", "ELLIPSE"] },
+        "x": { "$ref": "#/$defs/coord" },
+        "y": { "$ref": "#/$defs/coord" },
+        "width": { "type": "number", "minimum": 1, "maximum": 1000 },
+        "height": { "type": "number", "minimum": 1, "maximum": 1000 },
+        "colorHex": { "$ref": "#/$defs/hexColor" },
+        "alpha": { "type": "number", "minimum": 0, "maximum": 1 },
+        "isLocked": { "type": "boolean" },
+        "zIndex": { "type": "integer" }
+      },
+      "required": ["id", "x", "y", "width", "height"],
+      "additionalProperties": false
+    },
+
+    "label": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "x": { "$ref": "#/$defs/coord" },
+        "y": { "$ref": "#/$defs/coord" },
+        "text": { "type": "string", "maxLength": 200 },
+        "colorHex": { "$ref": "#/$defs/hexColor" },
+        "rotation": { "$ref": "#/$defs/angle" }
+      },
+      "required": ["id", "x", "y", "text"],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cloud providers are always HTTPS. Plain HTTP is only for a coach's own Ollama server on the local network;
+     AgentHttp.isAllowedBase refuses http:// to anything but private and .local addresses before a request is made. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

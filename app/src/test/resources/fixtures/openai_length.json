@@ -1,0 +1,1 @@
+{"id": "chatcmpl-3", "object": "chat.completion", "created": 1, "model": "gpt-test", "choices": [{"index": 0, "message": {"role": "assistant", "content": "{\"actionType\":\"EXERCISE\",\"message\":\"cut"}, "finish_reason": "length"}]}

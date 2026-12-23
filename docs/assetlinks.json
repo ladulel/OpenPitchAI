@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.openpitchai.app",
+      "sha256_cert_fingerprints": [
+        "D3:6C:4B:1D:2E:41:F4:3E:1A:C5:ED:1C:56:8D:DD:AE:99:46:A1:9C:44:A2:55:B7:1A:89:B7:D8:CD:61:35:EB"
+      ]
+    }
+  }
+]

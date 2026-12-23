@@ -1,0 +1,596 @@
+{
+  "$comment": "Mirrors app/src/main/java/com/openpitchai/app/DesignTokens.kt, Palette (GraphicOps.kt), Turf, ui/theme/Color.kt and Type.kt. DesignTokensTest fails if these drift. dp = CSS px at zoom 1; world = 0..1000 board units; yd = yards.",
+  "version": 1,
+  "chrome": {
+    "daylight": {
+      "background": "#F8FAFC",
+      "surface": "#FFFFFF",
+      "surfaceLow": "#F1F5F9",
+      "surfaceHigh": "#E8EEF5",
+      "hairline": "#E2E8F0",
+      "hairlineStrong": "#CBD5E1",
+      "ink": "#0F172A",
+      "inkMuted": "#475569",
+      "accent": "#0284C7",
+      "accentSoft": "#E0F2FE",
+      "accentInk": "#075985",
+      "danger": "#DC2626",
+      "dangerSoft": "#FEE2E2"
+    },
+    "night": {
+      "background": "#0B1220",
+      "surface": "#131C2E",
+      "surfaceLow": "#0F1727",
+      "surfaceHigh": "#1C273B",
+      "hairline": "#26334A",
+      "hairlineStrong": "#3A4A66",
+      "ink": "#F1F5F9",
+      "inkMuted": "#9AA8BD",
+      "accent": "#38BDF8",
+      "accentSoft": "#0C3550",
+      "accentInk": "#BAE6FD",
+      "danger": "#F87171",
+      "dangerSoft": "#3B1418"
+    },
+    "floatingPill": {
+      "radius": 16,
+      "surfaceAlpha": 0.92,
+      "elevation": 6,
+      "border": "hairline"
+    },
+    "radii": {
+      "cell": 14,
+      "tray": 26,
+      "card": 20,
+      "floatingPill": 16,
+      "chip": 22,
+      "pickChip": 12
+    },
+    "spacing": {
+      "base": 4,
+      "steps": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        22,
+        24,
+        26
+      ],
+      "screenPadding": 16,
+      "dockPadding": 4,
+      "dockGap": 2,
+      "railGap": 4
+    },
+    "touchTarget": 48,
+    "dock": {
+      "cellHeight": 54,
+      "labelMaxSp": 11,
+      "labelMinSp": 8,
+      "labelRule": "one size for every cell: the largest size at which the longest possible label fits the cell width minus 4dp",
+      "overlayReserve": 76,
+      "overlayRule": "portrait: option pills open above the dock in a 76dp strip kept clear of the pitch; landscape: they open as a vertical lane beside the drawing rail in an 84dp strip (sideLane) kept clear of the pitch, on the left in left-handed mode. The scale bar sits 12dp inside the fitted area, in the first corner (bottom-left, top-left, bottom-right, top-right) where it does not touch the pitch, else the corner with the least overlap."
+    },
+    "rail": {
+      "width": 116,
+      "cell": 50
+    },
+    "sideLane": 84
+  },
+  "typography": {
+    "family": "system sans (Roboto on Android; use Inter / system-ui on the web)",
+    "scale": {
+      "displaySmall": {
+        "size": 32.0,
+        "lineHeight": 38.0,
+        "weight": 800,
+        "letterSpacing": -0.6
+      },
+      "headlineMedium": {
+        "size": 26.0,
+        "lineHeight": 32.0,
+        "weight": 700,
+        "letterSpacing": -0.4
+      },
+      "headlineSmall": {
+        "size": 22.0,
+        "lineHeight": 28.0,
+        "weight": 700,
+        "letterSpacing": -0.2
+      },
+      "titleLarge": {
+        "size": 19.0,
+        "lineHeight": 24.0,
+        "weight": 600,
+        "letterSpacing": -0.1
+      },
+      "titleMedium": {
+        "size": 16.0,
+        "lineHeight": 22.0,
+        "weight": 600
+      },
+      "titleSmall": {
+        "size": 14.0,
+        "lineHeight": 20.0,
+        "weight": 600
+      },
+      "bodyLarge": {
+        "size": 16.0,
+        "lineHeight": 23.0,
+        "weight": 400
+      },
+      "bodyMedium": {
+        "size": 14.0,
+        "lineHeight": 20.0,
+        "weight": 400
+      },
+      "bodySmall": {
+        "size": 13.0,
+        "lineHeight": 18.0,
+        "weight": 400
+      },
+      "labelLarge": {
+        "size": 14.0,
+        "lineHeight": 18.0,
+        "weight": 600
+      },
+      "labelMedium": {
+        "size": 12.0,
+        "lineHeight": 16.0,
+        "weight": 500
+      },
+      "labelSmall": {
+        "size": 11.0,
+        "lineHeight": 14.0,
+        "weight": 600,
+        "letterSpacing": 0.2
+      }
+    }
+  },
+  "pitch": {
+    "turf": {
+      "day": "#2E8B57",
+      "night": "#1E6B3C"
+    },
+    "surround": {
+      "day": "#27794C",
+      "night": "#14442A"
+    },
+    "mowBand": {
+      "day": "#329460",
+      "night": "#217242"
+    },
+    "marking": "#FFFFFF",
+    "marginWorld": 36,
+    "overlays": {
+      "$comment": "Thirds and channels guides: thinner and fainter than the real markings, drawn under every item. Mowing bands keep bandCalm of their contrast while a guide is on.",
+      "alpha": 82,
+      "colour": "#FFFFFF",
+      "widthFactor": 0.55,
+      "minWidth": 1,
+      "dash": [
+        4,
+        6
+      ],
+      "bandCalm": 0.35
+    }
+  },
+  "kits": {
+    "defaults": {
+      "HOME": "#2563EB",
+      "AWAY": "#FACC15",
+      "NEUTRAL": "#FFFFFF",
+      "GOALKEEPER": "#7C3AED"
+    },
+    "presets": [
+      "#2563EB",
+      "#FACC15",
+      "#FFFFFF",
+      "#F97316",
+      "#7C3AED",
+      "#DC2626"
+    ],
+    "markup": [
+      "#FFFFFF",
+      "#FACC15",
+      "#F97316",
+      "#DC2626",
+      "#2563EB",
+      "#7C3AED",
+      "#22D3EE",
+      "#0F172A"
+    ],
+    "cones": [
+      "#F97316",
+      "#FACC15",
+      "#2563EB",
+      "#DC2626"
+    ],
+    "intensity": {
+      "LOW": "#38BDF8",
+      "MEDIUM": "#6366F1",
+      "HIGH": "#F97316"
+    }
+  },
+  "items": {
+    "unit": "dp at zoom 1, multiplied by zoom^iconZoomExp and by the item's own scale",
+    "iconZoomExp": 0.75,
+    "fitShrinkMin": 0.8,
+    "pitchRefPpy": 5,
+    "pitchShrinkMin": 0.75,
+    "$pitchShrinkComment": "Big pitches get smaller art: x sqrt(refPpy / pitchRefPpy) clamped to pitchShrinkMin..1, where refPpy is the preset fitted to the 360x400dp reference view (dp per yard). Half pitch, 7v7, boxes, grids: 1. 9v9 ~0.9, 11v11 ~0.8.",
+    "$fitShrinkComment": "Item art also scales by (fitted dp-per-yard / reference dp-per-yard), clamped to fitShrinkMin..1, so a pitch drawn smaller than on a 360dp phone (landscape, thumbnails) keeps markers in proportion.",
+    "minTouch": 24,
+    "playerR": 12,
+    "ballR": 6.5,
+    "coneHalf": 9,
+    "discR": 5.5,
+    "smallR": 9.5,
+    "poleR": 5.5,
+    "labelText": 12,
+    "pawn": {
+      "shoulderW": 1.18,
+      "shoulderH": 0.5,
+      "head": 0.8,
+      "$comment": "Fractions of playerR: shoulder oval half-width / half-height and the head (number) disc radius. A pawn reads about 2.4 x playerR wide (29dp at Medium, was 39dp)."
+    },
+    "itemSize": {
+      "small": 0.85,
+      "medium": 1,
+      "large": 1.25,
+      "default": "medium",
+      "$comment": "App-level display setting (WorkspacePrefs.itemSize), never saved in exercises. Multiplies all item art; hit areas keep the minTouch floor. Large is the pre-round-4 size."
+    },
+    "realSize": {
+      "GOAL_FULL": {
+        "yd": 8,
+        "minDp": 35
+      },
+      "GOAL_MINI": {
+        "yd": 3,
+        "minDp": 21
+      },
+      "HURDLE": {
+        "yd": 2.5,
+        "minDp": 24
+      },
+      "LADDER_WIDTH": {
+        "yd": 2,
+        "minDp": 18
+      },
+      "LADDER_LENGTH": {
+        "yd": 8,
+        "minDp": 58
+      },
+      "REBOUNDER": {
+        "yd": 3,
+        "minDp": 27
+      }
+    },
+    "uprightTypes": [
+      "CONE",
+      "POLE",
+      "MANNEQUIN",
+      "COACH",
+      "BALL",
+      "DISC_MARKER"
+    ],
+    "outline": {
+      "shadow": "#00000040",
+      "shadowOffsetY": 1.2,
+      "playerShadow": 2.2,
+      "playerRim": 1.5,
+      "ballShadow": 2.6,
+      "ballWhiteHalo": 2.1,
+      "ballInkRing": 1.1,
+      "lineUnderstroke": 2.4,
+      "lineUnderstrokeColor": "#00000073"
+    },
+    "ink": "#0F172A",
+    "$minTouchComment": "Hit radius floor in dp (48dp target) for every item at every item size."
+  },
+  "lines": {
+    "widthFactor": 0.62,
+    "minWidth": 2,
+    "widthRule": "screenWidth = max(minWidth, strokeWidth * widthFactor * (0.7 + 0.3 * zoom^0.75))",
+    "arrow": {
+      "min": 10,
+      "perWidth": 3.6,
+      "maxChordShare": 0.45,
+      "halfWidth": 0.52,
+      "notch": 0.78
+    },
+    "styles": {
+      "SOLID_PASS": {
+        "label": "Pass",
+        "defaultColor": "#FFFFFF",
+        "strokeWidth": 4,
+        "cap": "round",
+        "dash": null
+      },
+      "DASHED_RUN": {
+        "label": "Run",
+        "defaultColor": "#FACC15",
+        "strokeWidth": 4,
+        "cap": "butt",
+        "dash": [
+          9,
+          6
+        ]
+      },
+      "SNAKED_DRIBBLE": {
+        "label": "Dribble",
+        "defaultColor": "#FFFFFF",
+        "strokeWidth": 4,
+        "cap": "round",
+        "dash": null,
+        "snake": {
+          "wavelength": 13,
+          "amplitude": 4,
+          "step": 2.5,
+          "taper": "amplitude eases in/out over 0.6 wavelength at each end"
+        }
+      },
+      "TRANSITION_COUNTER": {
+        "label": "Counter",
+        "defaultColor": "#F97316",
+        "strokeWidth": 6,
+        "cap": "butt",
+        "dash": [
+          16,
+          5,
+          4,
+          5
+        ]
+      },
+      "SHOT": {
+        "label": "Shot",
+        "defaultColor": "#FF5A5F",
+        "strokeWidth": 12,
+        "cap": "butt",
+        "dash": null,
+        "doubleRail": {
+          "gapShare": 0.34,
+          "innerEdgeColor": "#000000B3"
+        },
+        "arrow": {
+          "min": 16,
+          "minScalesWithZoom": true,
+          "perWidth": 3.0,
+          "maxChordShare": 0.5
+        }
+      }
+    },
+    "doubleTapCycle": [
+      "SOLID_PASS",
+      "DASHED_RUN",
+      "SNAKED_DRIBBLE",
+      "TRANSITION_COUNTER",
+      "SHOT"
+    ],
+    "sequenceBadge": {
+      "radius": 8.5,
+      "fill": "#0F172A",
+      "ring": "line colour, 1.6dp",
+      "text": "#FFFFFF",
+      "distanceFromStart": "min(18dp, 30% of chord)",
+      "$radiusComment": "dp at Medium; multiplied by the item art scale (zoom, fit shrink, item size) clamped to 0.75..1.3. Text 1.38 x r (one digit) / 1.08 x r (two), shrunk to fit 1.5 x r."
+    },
+    "plain": {
+      "label": "Line",
+      "$comment": "The plain Line tool: a straight line with no arrowhead for boundaries, offside and defensive lines, gates and channels. No schema change: it is stored as an ordinary line with hasArrow=false, style SOLID_PASS (solid) or DASHED_RUN (dashed). A line is 'plain' exactly when hasArrow is false and its style is SOLID_PASS or DASHED_RUN; every other style without an arrow (dribble, shot, counter) is still that style.",
+      "hasArrow": false,
+      "styles": {
+        "solid": "SOLID_PASS",
+        "dashed": "DASHED_RUN"
+      },
+      "defaultColor": "#22D3EE",
+      "colorRule": "clearly apart from the white pitch markings and from pass (white), run (yellow), shot (coral) and counter (orange); one sticky colour shared by solid and dashed plain lines, kept separately from the pass colour, forgotten when the editor closes like the other line colours",
+      "strokeWidth": 4,
+      "strokeRule": "same as a pass; dash, cap and understroke follow the style",
+      "sequenceBadge": "none unless 1-2-3 numbering is on, then numbered like any other line",
+      "drawOrder": "with all lines, under equipment and players",
+      "anchorTrim": "never: a plain line is a marking and does not stop short of a player it crosses",
+      "tidy": "never reattached to a player (near-square straightening still applies)",
+      "arrowToggle": "the selection pill's Arrow switch adds or removes the arrowhead on any line, so a plain line becomes a pass-style arrow and back"
+    },
+    "snap": {
+      "$comment": "Angle snapping while drawing ANY line tool (pass, run, dribble, shot, counter, plain line). The pitch axes are the world axes, so the snap angles are multiples of 45 degrees in world space: along the pitch, across it, or exactly diagonal.",
+      "withinDeg": 4,
+      "stepDeg": 45,
+      "rule": "On drag and on release: let a = angle of (end - start) in world space; if |a - round(a/45)*45| <= withinDeg, move the end to start + length*(cos, sin)(round(a/45)*45), keeping the dragged length; the axis values 0 and 90 are exact (the same y at both ends of a level line). Otherwise leave the end exactly where the finger is, so a diagonal at 30 or 60 degrees is never pulled.",
+      "neverWhen": "either end is within (player radius + 8dp) of a player or of any equipment (a pass must land on its team-mate, a gate line on its cones)",
+      "appliesTo": "drawing only; dragging the end handles of an existing line is free",
+      "feedback": "a light tick when the snap engages; a faint dashed guide while snapped",
+      "guide": {
+        "color": "#FFFFFF",
+        "alpha": 0.6,
+        "width": 1.4,
+        "dash": [
+          4,
+          5
+        ],
+        "extendBeyondEnds": 48
+      }
+    }
+  },
+  "tools": {
+    "dockedPortrait": {
+      "rows": [
+        [
+          "HOME",
+          "AWAY",
+          "NEUTRAL",
+          "GK",
+          "CONE",
+          "BALL",
+          "GEAR"
+        ],
+        [
+          "MOVE",
+          "ERASER",
+          "PASS",
+          "RUN",
+          "DRIBBLE",
+          "SHOT",
+          "ZONE"
+        ]
+      ]
+    },
+    "floatingPortrait": {
+      "sameAs": "dockedPortrait",
+      "container": "floatingPill"
+    },
+    "landscapeRails": {
+      "placement": [
+        "MOVE",
+        "HOME",
+        "AWAY",
+        "NEUTRAL",
+        "GK",
+        "CONE",
+        "BALL",
+        "GEAR"
+      ],
+      "drawing": [
+        "ERASER",
+        "PASS",
+        "RUN",
+        "DRIBBLE",
+        "SHOT",
+        "ZONE"
+      ],
+      "drawingExtras": [
+        "Tidy",
+        "Trash"
+      ],
+      "columns": 2,
+      "leftHandedSwapsSides": true
+    },
+    "sharedCells": {
+      "GEAR": "remembers the last gear item; label is always 'Gear'",
+      "PASS": "Pass, Counter, Line or Dashed line: the cell remembers the last one used and shows its label (Pass, Counter, Line; a dashed line is labelled Line) and art. The plain lines live in this cell so the dock keeps seven cells per row at 360dp with 1.3x font.",
+      "ZONE": "Box, Ellipse or Text; label 'Zone' or 'Text'"
+    },
+    "labels": {
+      "HOME": "Home",
+      "AWAY": "Away",
+      "NEUTRAL": "Neutral",
+      "GK": "GK",
+      "CONE": "Cone",
+      "BALL": "Ball",
+      "GEAR": "Gear",
+      "MOVE": "Move",
+      "ERASER": "Eraser",
+      "PASS": "Pass",
+      "RUN": "Run",
+      "DRIBBLE": "Dribble",
+      "SHOT": "Shot",
+      "ZONE": "Zone"
+    },
+    "lineTray": {
+      "$comment": "The tray that opens above the dock (a side lane in landscape, mirrored in the floating dock) while any line tool is active. Order is fixed. The first two are the plain Line, with real line art (the same line the board draws, no arrowhead) in the plain colour; the rest keep their arrowheads, in the dock's order with Counter (a variant of the Pass cell) last, so on a narrow phone it is the one that scrolls out of view. 1-2-3 stays pinned at the end while the choices scroll if they do not fit.",
+      "choices": [
+        {
+          "label": "Line",
+          "tool": "plain",
+          "style": "SOLID_PASS",
+          "hasArrow": false,
+          "a11y": "Line"
+        },
+        {
+          "label": "Dashed",
+          "tool": "plain",
+          "style": "DASHED_RUN",
+          "hasArrow": false,
+          "a11y": "Dashed line"
+        },
+        {
+          "label": "Pass",
+          "tool": "line",
+          "style": "SOLID_PASS",
+          "hasArrow": true
+        },
+        {
+          "label": "Run",
+          "tool": "line",
+          "style": "DASHED_RUN",
+          "hasArrow": true
+        },
+        {
+          "label": "Dribble",
+          "tool": "line",
+          "style": "SNAKED_DRIBBLE",
+          "hasArrow": true
+        },
+        {
+          "label": "Shot",
+          "tool": "line",
+          "style": "SHOT",
+          "hasArrow": true
+        },
+        {
+          "label": "Counter",
+          "tool": "line",
+          "style": "TRANSITION_COUNTER",
+          "hasArrow": true
+        }
+      ],
+      "pinned": "1-2-3",
+      "labelSize": "the dock's single label size (fits the longest of Counter, Dribble, Dashed in a 48dp cell); never a different size per label"
+    }
+  },
+  "gestures": {
+    "twist": {
+      "deadZoneDeg": 12,
+      "maxLogScaleChange": 0.2,
+      "settleStepDeg": 45,
+      "settleWithinDeg": 2,
+      "rule": "Rotate selected items once |finger turn| > deadZoneDeg and |ln(span/startSpan)| < maxLogScaleChange; then the item angle is the full finger angle since the gesture began, settling to a multiple of settleStepDeg only within settleWithinDeg. One undo step. With nothing selected it only moves the view."
+    },
+    "autoOrientation": {
+      "hysteresis": 0.02,
+      "rule": "A new empty exercise takes the orientation with the larger fitted scale k; keep the current one unless the other is more than 2% larger. Stops once the coach picks Horizontal/Vertical (saved) or places the first item. An automatic flip must not save the exercise."
+    },
+    "turnToFit": {
+      "minAreaGain": 1.25,
+      "$comment": "Offer \"Turn to fit\" on a drawn drill when the other orientation shows the pitch this many times larger in on-screen area. Dismissal is per exercise and app-level."
+    },
+    "presetSwitch": {
+      "rule": "scale world coords by newUnitsPerYard/oldUnitsPerYard about (500,500)",
+      "offPitchSlackYd": 0.5,
+      "fitInsetYd": 1
+    }
+  },
+  "density": {
+    "$comment": "Spacing in drills the app generates (offline parser, agent replies, headcount re-balancer, Tidy). The player gap is a pawn's width at the reference fit (after the pitch shrink) plus 10%, clamped to minGapYd..maxGapYd: about 3 yd on blank grass, 5.5 yd on a half pitch, 9-10 yd on 11v11. Arrows bend around players; a headcount the area can't hold is reported in the Ghost Diff instead of crammed in.",
+    "minGapYd": 3,
+    "maxGapYd": 10,
+    "referenceViewDp": {
+      "width": 360,
+      "height": 400
+    }
+  },
+  "ghostDiff": {
+    "added": "#22C55E",
+    "moved": "#F59E0B",
+    "removed": "#EF4444",
+    "haloWidth": 3,
+    "haloFillAlpha": 64,
+    "removedAlpha": 0.35,
+    "fromAlpha": 0.3,
+    "trailDash": [
+      6,
+      5
+    ]
+  },
+  "coCoach": {
+    "barHeight": 56,
+    "fieldRadius": 22,
+    "maxBubbleLines": 4
+  }
+}

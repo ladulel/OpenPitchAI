@@ -1,0 +1,22 @@
+{
+  "name": "openpitchai-relay",
+  "version": "1.0.0",
+  "description": "OpenPitchAI sync relay: end-to-end encrypted pairing and team libraries. Stores ciphertext only.",
+  "private": true,
+  "main": "app.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node app.js",
+    "test": "node --test test/api.test.js test/transport.test.js test/poll.test.js",
+    "load": "node scripts/load-test.js",
+    "load:poll": "node scripts/load-poll.js",
+    "check": "node scripts/check-transport.js",
+    "zip": "node scripts/zip.js release/openpitchai-relay.zip . app.js package.json package-lock.json src scripts README.md .env.example"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
