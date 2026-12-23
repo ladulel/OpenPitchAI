@@ -91,6 +91,19 @@ export const DENSITY = {
   REF_H: num(T.density?.referenceViewDp?.height, 400),
 };
 
+const gd = T.ghostDiff ?? {};
+/** How a Co-Coach suggestion is drawn before it is accepted. */
+export const GHOST_DIFF = {
+  ADDED: String(gd.added ?? '#22C55E'),
+  MOVED: String(gd.moved ?? '#F59E0B'),
+  REMOVED: String(gd.removed ?? '#EF4444'),
+  HALO_WIDTH: num(gd.haloWidth, 3),
+  HALO_FILL_ALPHA: num(gd.haloFillAlpha, 64) / 255,
+  REMOVED_ALPHA: num(gd.removedAlpha, 0.35),
+  FROM_ALPHA: num(gd.fromAlpha, 0.3),
+  TRAIL_DASH: Array.isArray(gd.trailDash) ? (gd.trailDash as number[]) : [6, 5],
+};
+
 export const PITCH_MARGIN = num(T.pitch?.marginWorld, 36);
 
 // ---- Item size setting (Small / Medium / Large), display-only ----

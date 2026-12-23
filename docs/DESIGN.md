@@ -226,6 +226,10 @@ newUnitsPerYard / oldUnitsPerYard about the pitch centre (500, 500), so a 15 x 1
   source ("Offline engine" or the provider). The bar offers Reject, Save as progression and Accept (one undo step).
   On narrow or large-font screens (< 340dp or font scale > 1.15) the bar goes two rows: Reject + Save as progression,
   then a full-width Accept. While a diff is shown the option-tray reserve is dropped so the pitch fills the space.
+- **On the web.** The same bar and Ghost Diff with the offline engine only (`web/src/cocoach/`, held to Android's answers by
+  `web/test/cocoach.test.ts`; `CoCoachVectorsTest.kt` writes the fixture). Docked under the pitch, or a pill in the
+  floating layouts; ideas show when the empty field has the focus; `/` focuses it and Esc rejects a suggestion. No chat
+  sheet and no provider keys. While a suggestion is shown the tools are inert.
 - **Chat sheet.** History per exercise; every reply shows what it did (chat only, new exercise, patch, session).
 - **Connect agent sheet.** Provider chips (OpenRouter, Gemini, Claude, OpenAI, Ollama; Gemini Nano only on supported
   devices), key field with "Get a key" link, Test, model picker and effort chips. Keys are stored with the Android

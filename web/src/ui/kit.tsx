@@ -26,6 +26,8 @@ export interface ToastAction { label: string; run: () => void }
 export interface ToastMsg { id: number; text: string; action?: ToastAction; action2?: ToastAction; ms?: number }
 let toastListener: ((t: ToastMsg | null) => void) | null = null;
 let toastSeq = 0;
+/** Takes the message away when what it is about, or what it covers, has moved on. */
+export const clearToast = () => toastListener?.(null);
 export function toast(text: string, action?: ToastAction, ms = 4000, action2?: ToastAction) { toastListener?.({ id: ++toastSeq, text, action, action2, ms: action2 ? Math.max(ms, 7000) : ms }); }
 
 export function ToastHost({ bottom = 16 }: { bottom?: number }) {
@@ -287,7 +289,7 @@ import {
   mdiFullscreen, mdiImageOutline, mdiInformationOutline, mdiKeyboardOutline, mdiLayers, mdiLink, mdiLinkOff, mdiLock, mdiLockOpenVariant, mdiLogout, mdiMinus, mdiMonitor,
   mdiNavigationVariant, mdiPalette, mdiPencil, mdiPlaylistPlus, mdiPlus, mdiPound, mdiPrinter, mdiQrcode, mdiQrcodeScan, mdiRedo, mdiRefresh, mdiRotateRight, mdiSchool,
   mdiShareVariant, mdiShieldCheckOutline, mdiSoccer, mdiSwapHorizontal, mdiSwapVertical, mdiTableRow, mdiTextBoxOutline, mdiTimerOutline, mdiTrayArrowDown, mdiTriangleOutline,
-  mdiUndo, mdiViewColumnOutline, mdiWeatherNight, mdiWeatherSunny,
+  mdiCreationOutline, mdiSend, mdiUndo, mdiViewColumnOutline, mdiWeatherNight, mdiWeatherSunny,
 } from '@mdi/js';
 
 export const ICON = {
@@ -301,5 +303,5 @@ export const ICON = {
   open: mdiFolderOpenOutline, download: mdiTrayArrowDown, removeMember: mdiAccountRemoveOutline, refresh: mdiRefresh, leave: mdiLogout, channels: mdiViewColumnOutline,
   thirds: mdiTableRow, mirrorH: mdiFlipHorizontal, mirrorV: mdiFlipVertical, view: mdiEyeOutline, person: mdiAccountCircleOutline, phone: mdiCellphone, pc: mdiMonitor,
   info: mdiInformationOutline, alert: mdiAlertCircleOutline, shield: mdiShieldCheckOutline, pin: mdiDialpad, camera: mdiCameraOutline, addPerson: mdiAccountPlusOutline,
-  admin: mdiCrownOutline, file: mdiFileDocumentOutline, timer: mdiTimerOutline, right: mdiChevronRight, help: mdiHelpCircleOutline, search: mdiMagnify, play: mdiPlay, heart: mdiHeartOutline,
+  admin: mdiCrownOutline, file: mdiFileDocumentOutline, timer: mdiTimerOutline, right: mdiChevronRight, help: mdiHelpCircleOutline, search: mdiMagnify, play: mdiPlay, heart: mdiHeartOutline, sparkle: mdiCreationOutline, send: mdiSend,
 };

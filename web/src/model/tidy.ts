@@ -32,7 +32,7 @@ export function tidySummary(r: TidyReport) {
 
 const ALIGN_TOLERANCE_YD = 2, PLAYER_LINE_TOLERANCE_YD = 1.5, ARROW_SNAP_YD = 3, STRAIGHTEN_DEG = 6, EVEN_SPACING_RATIO = 1.6;
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-const bounds = (minX: number, minY: number, maxX: number, maxY: number): Bounds => ({ minX, minY, maxX, maxY, cx: (minX + maxX) / 2, cy: (minY + maxY) / 2 });
+export const bounds = (minX: number, minY: number, maxX: number, maxY: number): Bounds => ({ minX, minY, maxX, maxY, cx: (minX + maxX) / 2, cy: (minY + maxY) / 2 });
 
 function alignAxis(ids: string[], coord: Map<string, number>, other: Map<string, number>, tol: number, snapStep: number, origin: number) {
   if (ids.length < 2) return;

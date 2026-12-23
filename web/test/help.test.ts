@@ -82,10 +82,11 @@ describe('web wording', () => {
     for (const c of HELP.welcome) expect(/(?<!or )\btap the pitch\b/i.test(c.body)).toBe(false);
   });
 
-  it('Co-Coach says it is in the Android app only for now', () => {
+  it('Co-Coach says what works on the web and what needs the Android app', () => {
     const t = topicById('cocoach')!;
-    expect(t.summary).toMatch(/Android app only for now/);
-    expect(t.items[0].text).toMatch(/Android app only for now/);
+    expect(t.summary).not.toMatch(/Android/);
+    expect(t.items[1].text).toMatch(/inside your browser with no key and no internet/);
+    expect(t.items[2].text).toMatch(/Android app only for now/);
     expect(t.trySample).toBeNull();
     expect(t.items.map((i) => i.text).join(' ')).toMatch(/web app has no key fields/);
   });

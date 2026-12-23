@@ -134,7 +134,8 @@ export function App() {
           const s: Session = { ...newSession(), exercises: [{ ...e, id: e.id, durationMinutes: e.durationMinutes ?? 15 }] };
           await save('session', s);
           go(`#/s/${s.id}`);
-        }} />;
+        }}
+        onSaveProgression={async (e) => { await save('exercise', e); return () => go(`#/e/${e.id}`); }} />;
     }
   } else if (p0 === 's' && parts[1]) {
     const r = byId(parts[1]);
@@ -148,6 +149,13 @@ export function App() {
           <EditorScreen key={ex.id} exercise={ex} inSession
             onChange={async (changed) => { const cur = (await getRecord(s.id))?.data as Session | undefined ?? s; await save('session', { ...cur, exercises: cur.exercises.map((e) => (e.id === changed.id ? changed : e)) }); }}
             onBack={() => go(`#/s/${s.id}`)} onHelp={openHelpFromEditor}
+            onSaveProgression={async (e) => {
+              // Right after the exercise it grew from.
+              const cur = (await getRecord(s.id))?.data as Session | undefined ?? s;
+              const i = cur.exercises.findIndex((x) => x.id === e.parentExerciseId), at = i < 0 ? cur.exercises.length : i + 1;
+              await save('session', { ...cur, exercises: [...cur.exercises.slice(0, at), e, ...cur.exercises.slice(at)] });
+              return () => go(`#/s/${s.id}/e/${e.id}`);
+            }}
             onExportPng={(e) => void exportExercisePng(e, style())} onExportFile={(e) => void exportFile('exercise', e)} />
         );
       } else {
@@ -237,9 +245,9 @@ function useAsyncMenu(id: string, teamMenu: (id: string) => Promise<MenuItem[]>)
   return items;
 }
 
-function ExerciseRoute(p: { ex: Exercise; teamMenu: (id: string) => Promise<MenuItem[]>; onHelp: () => void; onChange: (e: Exercise) => void; onBack: () => void; onStartSession: (e: Exercise) => void }) {
+function ExerciseRoute(p: { ex: Exercise; teamMenu: (id: string) => Promise<MenuItem[]>; onHelp: () => void; onChange: (e: Exercise) => void; onBack: () => void; onStartSession: (e: Exercise) => void; onSaveProgression: (e: Exercise) => Promise<() => void> }) {
   const items = useAsyncMenu(p.ex.id, p.teamMenu);
-  return <EditorScreen exercise={p.ex} inSession={false} onChange={p.onChange} onBack={p.onBack} onStartSession={p.onStartSession} onHelp={p.onHelp}
+  return <EditorScreen exercise={p.ex} inSession={false} onChange={p.onChange} onBack={p.onBack} onStartSession={p.onStartSession} onHelp={p.onHelp} onSaveProgression={p.onSaveProgression}
     extraMenu={() => items} onExportPng={(e) => void exportExercisePng(e, prefs().iconStyle)} onExportFile={(e) => void exportFile('exercise', e)} />;
 }
 

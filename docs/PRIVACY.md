@@ -38,8 +38,9 @@ Sync is off until you create or join a team or link a device.
 
 ## 3. Optional AI Co-Coach: bring your own key
 
-The Co-Coach is part of the Android app. Its built-in engine works offline and sends nothing anywhere. If you connect
-an AI provider yourself (OpenRouter, Google Gemini, Anthropic Claude, OpenAI or a local Ollama server):
+The Co-Coach's built-in engine is part of the Android app and the web app. It runs on your device, works offline and
+sends nothing anywhere. Connecting an AI provider is in the Android app only. If you connect one yourself (OpenRouter,
+Google Gemini, Anthropic Claude, OpenAI or a local Ollama server):
 
 - Your prompt, the drill on screen (positions, labels and notes) and short coaching context are sent **directly from
   your device to the provider you chose**, using your own API key. OpenPitchAI has no server in between and sees none

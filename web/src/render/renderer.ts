@@ -4,7 +4,8 @@ import { UNIT_PER_YARD, UNIT_SHORT } from '../model/types';
 import type { Insets, Pt } from '../model/pitch';
 import { Declutter, NO_INSETS, PitchLayout, Sizing, ViewTransform, curveMid, isBall } from '../model/pitch';
 import { nextPlayerLabel, lineDefaultColor, defaultStroke, isPlain, PLAIN_LINE, teamColor as teamHex } from '../model/ops';
-import { LINES } from '../model/tokens';
+import { GHOST_DIFF, LINES } from '../model/tokens';
+import type { GhostDiff } from '../cocoach/ghostdiff';
 import { ItemArt, withLayer, type PlayerIconStyle, DEFAULTS } from './art';
 import { css, parse, type RGB } from './color';
 import { drawMarkings, roundRect } from './markings';
@@ -38,6 +39,8 @@ export interface RenderOptions {
   rulers?: boolean;
   insets?: Insets;
   interaction?: Interaction | null;
+  /** A Co-Coach suggestion to show instead of the drill. */
+  diff?: GhostDiff | null;
 }
 
 export class PitchRenderer {
@@ -55,8 +58,10 @@ export class PitchRenderer {
 
   draw(c: CanvasRenderingContext2D, g: G, layout: PitchLayout, tr: ViewTransform, o: RenderOptions) {
     this.setDp(o.dp);
+    if (o.diff) g = o.diff.graphic;
     drawMarkings(c, layout, tr, g, o.night, o.dp, o.rulers ?? true, o.insets ?? NO_INSETS);
     const s = new Sizing(tr, o.dp, layout.upy, o.itemScale);
+    if (o.diff) { this.drawDiff(c, o.diff, tr, s, o.iconStyle); return; }
     const ia = o.interaction ?? null;
     const sel = ia?.selection ?? new Set<string>();
     const erase = ia?.eraseMarks ?? new Set<string>();
@@ -81,7 +86,7 @@ export class PitchRenderer {
     return 0;
   }
 
-  private drawItems(c: CanvasRenderingContext2D, g: G, tr: ViewTransform, s: Sizing, sel: Set<string>, erase: Set<string>, single: string | null, style: PlayerIconStyle, interactive: boolean) {
+  private drawItems(c: CanvasRenderingContext2D, g: G, tr: ViewTransform, s: Sizing, sel: Set<string>, erase: Set<string>, single: string | null, style: PlayerIconStyle, interactive: boolean, glow?: Map<string, string>) {
     const dp = this.dp;
     const dc = this.declutter;
     dc.ball.clear(); dc.label.clear(); dc.badge.clear();
@@ -95,7 +100,7 @@ export class PitchRenderer {
       if (p.showGkAngleArc) this.art.gkArc(c, x, y, facing, Math.max(7 * s.upy * tr.k, 52 * dp), this.teamColor(g, p.team));
     }
     for (const l of g.lines) {
-      const hl = erase.has(l.id) ? ERASE_GLOW : sel.has(l.id) ? GLOW : null;
+      const hl = erase.has(l.id) ? ERASE_GLOW : sel.has(l.id) ? GLOW : glow?.get(l.id) ?? null;
       // A plain line is a marking, not a pass: it never stops short of a player it happens to cross.
       const plain = isPlain(l);
       this.art.line(c, l, tr, s, parse(l.colorHex ?? lineDefaultColor(l.style)), hl,
@@ -120,6 +125,73 @@ export class PitchRenderer {
       }
       this.art.label(c, t, x, y, s);
     }
+  }
+
+  /**
+   * A suggestion in full: removed items faded with a red dashed ring, moved items faint at their old spot with an amber
+   * trail to the new one, and halos on what is new (green) or moved (amber).
+   */
+  private drawDiff(c: CanvasRenderingContext2D, d: GhostDiff, tr: ViewTransform, s: Sizing, style: PlayerIconStyle) {
+    const dp = this.dp, g = d.graphic, D = GHOST_DIFF, none = new Set<string>();
+    const items = (k: CanvasRenderingContext2D, what: G, glow?: Map<string, string>) => this.drawItems(k, what, tr, s, none, none, null, style, false, glow);
+    // Two layers cannot nest (they share one scratch canvas), so faint items are drawn on a canvas of their own.
+    const faint = (what: G, alpha: number) => {
+      const k = document.createElement('canvas');
+      k.width = c.canvas.width; k.height = c.canvas.height;
+      const kc = k.getContext('2d')!;
+      kc.setTransform(c.getTransform());
+      items(kc, what);
+      c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = alpha; c.drawImage(k, 0, 0); c.restore();
+    };
+    const circle = (x: number, y: number, r: number) => { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); };
+    const pill = (text: string, x: number, y: number, pad: number) => {
+      const hw = s.labelHalfWidth(text) + pad, hh = s.labelTextSize() * 0.78 + pad;
+      roundRect(c, x - hw, y - hh, hw * 2, hh * 2, hh);
+    };
+    if (d.removedCount) {
+      faint(d.removed, D.REMOVED_ALPHA);
+      const ring = () => this.dashedSel(c, D.REMOVED);
+      for (const p of d.removed.players) { circle(tr.sx(p.x), tr.sy(p.y), s.playerR(p.scale) * 1.25 + 4 * dp); ring(); }
+      for (const e of d.removed.equipment) if (!e.attachedToPlayerId) { circle(tr.sx(e.x), tr.sy(e.y), s.equipmentR(e) + 5 * dp); ring(); }
+      for (const t of d.removed.labels) { pill(t.text, tr.sx(t.x), tr.sy(t.y), 6 * dp); ring(); }
+    }
+    if (d.movedFrom.size) {
+      faint(d.before, D.FROM_ALPHA);
+      for (const now of [...g.players, ...g.equipment, ...g.labels]) {
+        const from = d.movedFrom.get(now.id);
+        if (!from) continue;
+        const x0 = tr.sx(from.x), y0 = tr.sy(from.y), x1 = tr.sx(now.x), y1 = tr.sy(now.y), len = Math.hypot(x1 - x0, y1 - y0);
+        if (len < 10 * dp) continue;
+        const ux = (x1 - x0) / len, uy = (y1 - y0) / len, stop = s.playerR(1) + 4 * dp, a = 7 * dp;
+        const hx = x1 - ux * stop, hy = y1 - uy * stop;
+        c.strokeStyle = D.MOVED; c.lineWidth = 2 * dp; c.setLineDash(D.TRAIL_DASH.map((v) => v * dp));
+        c.beginPath(); c.moveTo(x0, y0); c.lineTo(hx, hy); c.stroke(); c.setLineDash([]);
+        c.beginPath(); c.moveTo(hx, hy);
+        c.lineTo(hx - ux * a - uy * a * 0.6, hy - uy * a + ux * a * 0.6); c.lineTo(hx - ux * a + uy * a * 0.6, hy - uy * a - ux * a * 0.6);
+        c.closePath(); c.fillStyle = D.MOVED; c.fill();
+      }
+    }
+    // Halos go under the suggestion's items, so the art stays crisp on top.
+    const colour = (id: string) => (d.added.has(id) ? D.ADDED : d.movedFrom.has(id) ? D.MOVED : null);
+    const halo = (id: string, shape: () => void, fill = true) => {
+      const col = colour(id);
+      if (!col) return;
+      shape();
+      if (fill) { c.fillStyle = css(parse(col), D.HALO_FILL_ALPHA); c.fill(); }
+      c.strokeStyle = col; c.lineWidth = D.HALO_WIDTH * dp; c.stroke();
+    };
+    for (const z of g.zones) halo(z.id, () => {
+      const L = tr.sx(z.x), T = tr.sy(z.y), W = tr.sx(z.x + z.width) - L, H = tr.sy(z.y + z.height) - T;
+      c.beginPath();
+      if (z.shape === 'ELLIPSE') c.ellipse(L + W / 2, T + H / 2, W / 2, H / 2, 0, 0, Math.PI * 2); else c.rect(L, T, W, H);
+    }, false);
+    const glow = new Map<string, string>();
+    for (const l of g.lines) { const col = colour(l.id); if (col) glow.set(l.id, css(parse(col), D.HALO_FILL_ALPHA)); }
+    for (const p of g.players) halo(p.id, () => circle(tr.sx(p.x), tr.sy(p.y), s.playerR(p.scale) * 1.2 + 4 * dp));
+    for (const e of g.equipment) halo(e.id, () => circle(tr.sx(e.x), tr.sy(e.y), s.equipmentR(e) + 6 * dp));
+    const spots = new Declutter().compute(g, tr, s).label;
+    for (const t of g.labels) halo(t.id, () => { const at = spots.get(t.id); pill(t.text, at?.x ?? tr.sx(t.x), at?.y ?? tr.sy(t.y), 7 * dp); });
+    items(c, g, glow);
   }
 
   private dashedSel(c: CanvasRenderingContext2D, color = SELECT) {

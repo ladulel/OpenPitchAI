@@ -160,6 +160,7 @@ export function ShortcutsSheet(p: { onClose: () => void }) {
     [<><K>-</K> <K>+</K></>, 'Smaller / bigger selection'],
     [<><K>Enter</K></>, 'Edit selected text or player number'],
     [<><K>T</K></>, 'Tidy layout'],
+    [<><K>/</K></>, 'Ask Co-Coach'],
     [<><K>0</K></>, 'Fit pitch to screen'],
     ['Wheel', 'Zoom at the pointer'],
     [<><K>Space</K> + drag</>, 'Pan (also middle-drag, or two fingers on a trackpad)'],

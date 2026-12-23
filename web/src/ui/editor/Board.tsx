@@ -38,7 +38,7 @@ export function Board(p: { ctrl: EditorController; night: boolean; hooks: Gestur
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       renderer.current ??= new PitchRenderer(ctrl.density);
       renderer.current.draw(c, ctrl.graphic, ctrl.layout(), ctrl.transform(), {
-        night: night.current, dp: ctrl.density, iconStyle: ctrl.iconStyle, itemScale: ctrl.itemScale, rulers: true, insets: ctrl.fitInsets, interaction: p.readOnly ? null : ctrl,
+        night: night.current, dp: ctrl.density, iconStyle: ctrl.iconStyle, itemScale: ctrl.itemScale, rulers: true, insets: ctrl.fitInsets, interaction: p.readOnly ? null : ctrl, diff: ctrl.diff,
       });
     };
     const schedule = () => { if (!raf) raf = requestAnimationFrame(draw); };
@@ -62,18 +62,20 @@ export function Board(p: { ctrl: EditorController; night: boolean; hooks: Gestur
 
   useEffect(() => { ctrl.changed(); }, [p.night]);
 
+  // A Co-Coach suggestion is a picture until it is accepted: no gestures on it.
+  const previewing = !!ctrl.diff;
   useEffect(() => {
-    if (p.readOnly) return;
+    if (p.readOnly || previewing) return;
     return attachGestures(canvas.current!, ctrl, {
       onRequestLabel: (x, y) => hooks.current.onRequestLabel(x, y),
       onDeleted: (n) => hooks.current.onDeleted(n),
       onTouch: () => hooks.current.onTouch(),
       onContextMenu: () => hooks.current.onContextMenu?.(),
     });
-  }, [ctrl, p.readOnly]);
+  }, [ctrl, p.readOnly, previewing]);
 
-  const g = ctrl.graphic;
-  const desc = `Pitch, ${PITCH_LABEL[g.pitch]}, ${g.players.length} players, ${g.equipment.length} equipment items, ${g.lines.length} lines`;
+  const g = ctrl.diff?.graphic ?? ctrl.graphic;
+  const desc = `${previewing ? 'Co-Coach suggestion' : 'Pitch'}, ${PITCH_LABEL[g.pitch]}, ${g.players.length} players, ${g.equipment.length} equipment items, ${g.lines.length} lines`;
   return (
     <div ref={wrap} class="stage">
       <canvas ref={canvas} class="board" tabIndex={0} role="img" aria-label={desc} />

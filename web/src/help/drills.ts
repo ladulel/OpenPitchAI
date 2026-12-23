@@ -1,5 +1,5 @@
 // Small generated drills for the guide's pictures and the "Try it" samples. Android draws these with the offline
-// Co-Coach engine; the web has no Co-Coach, so they are built here with the same pitch operations a coach uses.
+// Co-Coach engine; these are built here with the same pitch operations a coach uses.
 import { blankG } from '../model/blank';
 import * as Ops from '../model/ops';
 import { PitchLayout } from '../model/pitch';

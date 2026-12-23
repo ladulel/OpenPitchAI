@@ -14,6 +14,7 @@ import { prefs, setPrefs, usePrefs } from '../prefs';
 import { DOCK } from '../theme';
 import { Board } from './Board';
 import { DockMemory, DRAW_RAIL, PLACE_RAIL, PLAIN_DASHED, PLAIN_SOLID, SLOT_KEY, ToolDock, ToolRail, ToolTray, hasTray, slotOf, type Slot } from './Dock';
+import { CoCoach } from './CoCoach';
 import { SelectionBar } from './SelectionBar';
 import { ExerciseDetailsSheet, PitchSheet, PlayerLabelDialog, PRESET_SHORT, ShortcutsSheet, TextPromptDialog } from './Sheets';
 
@@ -30,6 +31,8 @@ export interface EditorProps {
   readOnly?: { author: string; onCopy: () => void };
   /** A "Try it" sample from the guide: edits stay in memory (onChange is the sandbox, never the library); Keep a copy saves a new exercise. */
   sample?: { onKeep: (e: Exercise) => void };
+  /** Saves a Co-Coach suggestion as a new exercise that links back to this one, and says how to open it. */
+  onSaveProgression?: (e: Exercise) => Promise<() => void>;
   /** The menu's "How to use" entry (opens the Drawing topic). */
   onHelp?: () => void;
 }
@@ -129,7 +132,7 @@ export function EditorScreen(p: EditorProps) {
     }
   };
   const turnFitDismissed = pr.turnFitDismissed.includes(p.exercise.id);
-  const showTurnFit = !p.readOnly && ctrl.zoom <= 1.001 && !ctrl.dragging && shouldOfferTurnToFit(ctrl.graphic, ctrl.viewW, ctrl.viewH, ctrl.fitInsets, turnFitDismissed);
+  const showTurnFit = !p.readOnly && ctrl.zoom <= 1.001 && !ctrl.dragging && shouldOfferTurnToFit(ctrl.graphic, ctrl.viewW, ctrl.viewH, ctrl.fitInsets, turnFitDismissed, !!ctrl.diff);
   const editSelected = () => {
     if (ctrl.selection.size !== 1) return;
     const id = [...ctrl.selection][0];
@@ -159,6 +162,9 @@ export function EditorScreen(p: EditorProps) {
       const mod = e.ctrlKey || e.metaKey;
       const k = e.key;
       const done = () => { e.preventDefault(); };
+      // While a suggestion is shown, the only shortcut is Esc to turn it down.
+      if (ctrl.diff) { if (k === 'Escape') { done(); ctrl.rejectDiff(); } return; }
+      if (k === '/' && !mod && !e.altKey) { const ask = document.getElementById('cocoach-input'); if (ask) { done(); ask.focus(); } return; }
       if (mod && k.toLowerCase() === 'z') { done(); if (e.shiftKey) ctrl.redo(); else ctrl.undo(); return; }
       if (mod && k.toLowerCase() === 'y') { done(); ctrl.redo(); return; }
       if (mod && k.toLowerCase() === 'd') { done(); if (ctrl.selection.size) ctrl.duplicateSelection(); return; }
@@ -209,12 +215,15 @@ export function EditorScreen(p: EditorProps) {
   const bottomRef = useRef<HTMLDivElement>(null);
   const leftRef = useRef<HTMLDivElement>(null);
   const rightRef = useRef<HTMLDivElement>(null);
+  const coRef = useRef<HTMLDivElement>(null);
   const stage = useSize(stageRef);
   const dockBar = useRef<HTMLDivElement>(null);
   const dockSize = useSize(dockBar);
 
   useLayoutEffect(() => {
-    const reserve = p.readOnly ? 0 : DOCK.overlayReserve, lane = p.readOnly ? 0 : DOCK.sideLane;
+    // No trays or selection bar show over a suggestion, so the pitch gets their space.
+    const bare = p.readOnly || !!ctrl.diff;
+    const reserve = bare ? 0 : DOCK.overlayReserve, lane = bare ? 0 : DOCK.sideLane;
     const none = { left: 0, top: 0, right: 0, bottom: 0 };
     let fit = none, chrome = none;
     const st = stageRef.current?.getBoundingClientRect();
@@ -230,9 +239,9 @@ export function EditorScreen(p: EditorProps) {
         chrome = { ...none, top: topEdge, bottom: st.height - dockEdge };
         fit = { ...none, top: topEdge + 4, bottom: st.height - dockEdge + reserve };
       } else {
-        const l = rel(leftRef.current), r = rel(rightRef.current), t = rel(topRef.current);
+        const l = rel(leftRef.current), r = rel(rightRef.current), t = rel(topRef.current), co = rel(coRef.current);
         const gap = 4;
-        chrome = { left: (l ? l.right - st.left : 0) + gap, right: (r ? st.right - r.left : 0) + gap, top: (t ? t.bottom - st.top : 0) + gap, bottom: 0 };
+        chrome = { left: (l ? l.right - st.left : 0) + gap, right: (r ? st.right - r.left : 0) + gap, top: (t ? t.bottom - st.top : 0) + gap, bottom: co ? st.bottom - co.top + gap : 0 };
         fit = pr.leftHanded ? { ...chrome, left: chrome.left + lane } : { ...chrome, right: chrome.right + lane };
       }
     }
@@ -259,7 +268,7 @@ export function EditorScreen(p: EditorProps) {
   ] : [
     { label: 'Exercise details', icon: ICON.notes, onClick: () => setSheet('details') },
     !p.inSession && p.onStartSession ? { label: 'Add to new session', icon: ICON.playlistAdd, onClick: () => p.onStartSession!(snapshotNow()) } : null,
-    { label: 'Tidy layout', icon: ICON.tidy, onClick: onTidy, hint: fine ? 'T' : undefined },
+    { label: 'Tidy layout', icon: ICON.tidy, disabled: !!ctrl.diff, onClick: onTidy, hint: fine ? 'T' : undefined },
     DIVIDER,
     { label: 'Export image (PNG)', icon: ICON.image, onClick: () => p.onExportPng(snapshotNow()) },
     { label: 'Export .openpitchai file', icon: ICON.share, onClick: () => p.onExportFile(snapshotNow()) },
@@ -268,10 +277,17 @@ export function EditorScreen(p: EditorProps) {
     { label: pr.iconStyle === 'TACTICAL_PAWN' ? 'Show players as badges' : 'Show players as pawns', icon: ICON.soccer, onClick: () => setPrefs({ iconStyle: pr.iconStyle === 'TACTICAL_PAWN' ? 'BADGE' : 'TACTICAL_PAWN' }) },
     { label: night ? 'Daylight Studio' : 'Night Studio', icon: night ? ICON.sun : ICON.moon, onClick: () => setPrefs({ night: !night }) },
     { label: 'Floating tools', icon: ICON.fullscreen, toggle: pr.floating, onClick: () => setPrefs({ floating: !pr.floating }) },
+    p.sample ? null : { label: 'Co-Coach bar', icon: ICON.sparkle, toggle: pr.coCoachBar, disabled: !!ctrl.diff, onClick: () => setPrefs({ coCoachBar: !pr.coCoachBar }) },
     landscape ? { label: pr.leftHanded ? 'Right-handed rails' : 'Left-handed rails', icon: ICON.swapH, onClick: () => setPrefs({ leftHanded: !pr.leftHanded }) } : null,
     fine ? { label: 'Keyboard shortcuts', icon: ICON.keyboard, onClick: () => setSheet('keys'), hint: '?' } : null,
     ...helpItem,
   ];
+
+  const co = !p.readOnly && !p.sample && pr.coCoachBar && (
+    <CoCoach ctrl={ctrl} meta={meta} setMeta={setMeta} metaNow={() => metaRef.current} snapshot={snapshotNow} onSaveProgression={p.onSaveProgression} />
+  );
+  /** Tools stand down while a suggestion is shown: accept or reject it first. */
+  const idle = { inert: !!ctrl.diff } as object;
 
   const compact = landscape;
   const topBar = (
@@ -288,9 +304,9 @@ export function EditorScreen(p: EditorProps) {
         </>
       ) : (
         <>
-          {compact && <><PitchChip ctrl={ctrl} onClick={() => setSheet('pitch')} night={night} thumb={vp.w > 900} /><UnitToggle ctrl={ctrl} /><ClearButton ctrl={ctrl} onClear={onClear} /></>}
-          <IconButton path={ICON.undo} label="Undo" title={`Undo (${MOD}+Z)`} disabled={!ctrl.canUndo} onClick={() => ctrl.undo()} />
-          <IconButton path={ICON.redo} label="Redo" title={`Redo (${MOD}+Shift+Z)`} disabled={!ctrl.canRedo} onClick={() => ctrl.redo()} />
+          {compact && !ctrl.diff && <><PitchChip ctrl={ctrl} onClick={() => setSheet('pitch')} night={night} thumb={vp.w > 900} /><UnitToggle ctrl={ctrl} /><ClearButton ctrl={ctrl} onClear={onClear} /></>}
+          <IconButton path={ICON.undo} label="Undo" title={`Undo (${MOD}+Z)`} disabled={!ctrl.canUndo || !!ctrl.diff} onClick={() => ctrl.undo()} />
+          <IconButton path={ICON.redo} label="Redo" title={`Redo (${MOD}+Shift+Z)`} disabled={!ctrl.canRedo || !!ctrl.diff} onClick={() => ctrl.redo()} />
         </>
       )}
       <MenuButton label="More options" items={menu} id="editor-menu" />
@@ -303,7 +319,7 @@ export function EditorScreen(p: EditorProps) {
     </div>
   );
   const ctxBar = !p.readOnly && (
-    <div class="ctxbar">
+    <div class="ctxbar" {...idle}>
       <PitchChip ctrl={ctrl} onClick={() => setSheet('pitch')} night={night} thumb={vp.w >= 400} />
       <UnitToggle ctrl={ctrl} />
       <CountStrip ctrl={ctrl} night={night} />
@@ -311,7 +327,7 @@ export function EditorScreen(p: EditorProps) {
     </div>
   );
 
-  const overlayKind = p.readOnly ? 0 : ctrl.dragging ? 0 : ctrl.selection.size ? 1 : hasTray(ctrl.tool) ? 2 : transientHint && transientHint === ctrl.tool.t ? 2 : ctrl.tool.t === 'select' && ctrl.multiSelect ? 2 : 0;
+  const overlayKind = p.readOnly || ctrl.diff ? 0 : ctrl.dragging ? 0 : ctrl.selection.size ? 1 : hasTray(ctrl.tool) ? 2 : transientHint && transientHint === ctrl.tool.t ? 2 : ctrl.tool.t === 'select' && ctrl.multiSelect ? 2 : 0;
   const overlay = (vertical: boolean) => overlayKind === 1
     ? <SelectionBar ctrl={ctrl} vertical={vertical} night={night} onDelete={onDelete}
         onEditLabel={(id) => { const l = ctrl.graphic.labels.find((x) => x.id === id); if (l) setLabelEdit({ x: l.x, y: l.y, id, initial: l.text }); }}
@@ -360,22 +376,24 @@ export function EditorScreen(p: EditorProps) {
           {board}
           {overlay(false) && <div class="overlay-slot bottom">{overlay(false)}</div>}
         </div>
-        <div ref={dockBar} class="bar dock"><ToolDock {...dockProps} width={dockSize.w || vp.w} /></div>
+        {co && <div class="bar co-docked">{co}</div>}
+        <div ref={dockBar} class="bar dock" {...idle}><ToolDock {...dockProps} width={dockSize.w || vp.w} /></div>
       </>
     );
   } else if (!floating) {
     const left = pr.leftHanded ? DRAW_RAIL : PLACE_RAIL, right = pr.leftHanded ? PLACE_RAIL : DRAW_RAIL;
     body = (
       <>
-        <div class="rail left"><ToolRail {...dockProps} slots={left} extra={pr.leftHanded ? railExtras : undefined} /></div>
+        <div class="rail left" {...idle}><ToolRail {...dockProps} slots={left} extra={pr.leftHanded ? railExtras : undefined} /></div>
         <div class="col">
           <div class="bar top">{topBar}{sampleStrip}</div>
           <div ref={stageRef} class="col" style={{ position: 'relative' }}>
             {board}
             {overlay(true) && <div class="overlay-slot side" style={pr.leftHanded ? { left: '8px' } : { right: '8px' }}>{overlay(true)}</div>}
           </div>
+          {co && <div class="bar co-docked">{co}</div>}
         </div>
-        <div class="rail right"><ToolRail {...dockProps} slots={right} extra={pr.leftHanded ? undefined : railExtras} /></div>
+        <div class="rail right" {...idle}><ToolRail {...dockProps} slots={right} extra={pr.leftHanded ? undefined : railExtras} /></div>
       </>
     );
   } else if (!landscape) {
@@ -389,7 +407,11 @@ export function EditorScreen(p: EditorProps) {
         </div>
         <div class="float-bottom">
           {overlay(false) && <div style={{ marginBottom: '8px', maxWidth: '100%', display: 'flex', justifyContent: 'center' }}>{overlay(false)}</div>}
-          <div ref={bottomRef} class="float-pill"><div ref={dockBar}><ToolDock {...dockProps} width={dockSize.w || vp.w - 16} /></div></div>
+          <div ref={bottomRef} class="float-stack">
+            {co && <div class="float-pill">{co}</div>}
+            {/* Out of the way during a suggestion: on a small phone the pitch would not fit between the bars. */}
+            <div class="float-pill" {...idle} style={ctrl.diff ? { display: 'none' } : undefined}><div ref={dockBar}><ToolDock {...dockProps} width={dockSize.w || vp.w - 16} /></div></div>
+          </div>
         </div>
       </div>
     );
@@ -398,9 +420,10 @@ export function EditorScreen(p: EditorProps) {
     body = (
       <div ref={stageRef} class="col" style={{ position: 'relative' }}>
         {board}
-        <div ref={leftRef} class="float-rail left float-pill"><div class="rail"><ToolRail {...dockProps} slots={left} extra={pr.leftHanded ? railExtras : undefined} /></div></div>
-        <div ref={rightRef} class="float-rail right float-pill"><div class="rail"><ToolRail {...dockProps} slots={right} extra={pr.leftHanded ? undefined : railExtras} /></div></div>
+        <div ref={leftRef} class="float-rail left float-pill" {...idle}><div class="rail"><ToolRail {...dockProps} slots={left} extra={pr.leftHanded ? railExtras : undefined} /></div></div>
+        <div ref={rightRef} class="float-rail right float-pill" {...idle}><div class="rail"><ToolRail {...dockProps} slots={right} extra={pr.leftHanded ? undefined : railExtras} /></div></div>
         <div ref={topRef} class="float-title float-pill" style={{ left: ci.left + 2 + 'px', right: ci.right + 2 + 'px' }}>{topBar}{sampleStrip}</div>
+        {co && <div ref={coRef} class="float-co float-pill" style={{ left: ci.left + 2 + 'px', right: ci.right + 2 + 'px' }}>{co}</div>}
         {overlay(true) && (
           <div class="overlay-slot side" style={{ top: ci.top + 6 + 'px', ...(pr.leftHanded ? { left: ci.left + 6 + 'px' } : { right: ci.right + 6 + 'px' }) }}>{overlay(true)}</div>
         )}

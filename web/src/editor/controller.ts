@@ -7,6 +7,8 @@ import { GESTURES } from '../model/tokens';
 import { tidy, tidyChanged, type TidyReport } from '../model/tidy';
 import type { Interaction } from '../render/renderer';
 import type { PlayerIconStyle } from '../render/art';
+import { ghostDiff, type GhostDiff } from '../cocoach/ghostdiff';
+import type { Outcome } from '../cocoach/engine';
 
 export type Tool =
   | { t: 'select' }
@@ -51,6 +53,8 @@ export class EditorController implements Interaction {
   ghost: Interaction['ghost'] = null;
   snapTarget: string | null = null;
   radial: RadialMenu | null = null;
+  /** A Co-Coach suggestion being previewed. The drill itself is untouched until acceptDiff. */
+  diff: GhostDiff | null = null;
   coneBox: Interaction['coneBox'] = null;
   eraseMarks = new Set<string>();
   emptyTaps = 0;
@@ -87,7 +91,7 @@ export class EditorController implements Interaction {
   }
 
   // ---- camera ----
-  layout() { return PitchLayout.of(this.graphic); }
+  layout() { return PitchLayout.of(this.diff?.graphic ?? this.graphic); }
   transform() { return ViewTransform.build(this.layout(), this.viewW, this.viewH, this.zoom, this.centerX, this.centerY, this.fitInsets); }
   sizing(tr = this.transform()) { return new Sizing(tr, this.density, this.layout().upy, this.itemScale); }
   setViewport(w: number, h: number, density: number) {
@@ -136,6 +140,7 @@ export class EditorController implements Interaction {
     this.redoStack = [];
   }
   commit(next: G, selectAfter?: Set<string>) {
+    this.diff = null; // a suggestion is about the drill as it was
     if (sameG(next, this.graphic)) { if (selectAfter) this.selection = new Set(selectAfter); this.changed(); return; }
     this.pushUndo(this.graphic);
     this.graphic = next;
@@ -145,6 +150,7 @@ export class EditorController implements Interaction {
   undo() {
     const prev = this.undoStack.pop();
     if (!prev) return;
+    this.diff = null;
     this.redoStack.push(this.graphic);
     this.graphic = prev;
     this.selection = Ops.existingIds(prev, this.selection);
@@ -153,6 +159,7 @@ export class EditorController implements Interaction {
   redo() {
     const next = this.redoStack.pop();
     if (!next) return;
+    this.diff = null;
     this.undoStack.push(this.graphic);
     this.graphic = next;
     this.selection = Ops.existingIds(next, this.selection);
@@ -295,6 +302,31 @@ export class EditorController implements Interaction {
   setKit(team: Team, hex: string) { this.commit(Ops.setKit(this.graphic, team, hex)); }
   tidy(): TidyReport { const r = tidy(this.graphic); if (tidyChanged(r)) this.commit(r.graphic); return r; }
   replaceGraphic(g: G) { this.commit(g, new Set()); this.resetCamera(); }
+
+  // ---- Co-Coach suggestions ----
+  /** Previews a suggestion over the pitch without touching the drill. */
+  showDiff(outcome: Outcome & { graphic: G }) {
+    this.resetTransients();
+    this.radial = null;
+    this.selection = new Set();
+    this.diff = ghostDiff(this.graphic, outcome.graphic, outcome);
+    this.resetCamera();
+  }
+  /** Applies the suggestion as one undo step and returns it. A few new players stay selected, ready to be moved. */
+  acceptDiff(): GhostDiff | null {
+    const d = this.diff;
+    if (!d) return null;
+    const fresh = d.graphic.players.filter((p) => d.added.has(p.id)).map((p) => p.id);
+    this.commit(d.graphic, new Set(fresh.length <= 6 ? fresh : []));
+    this.resetCamera();
+    return d;
+  }
+  rejectDiff(): GhostDiff | null {
+    const d = this.diff;
+    this.diff = null;
+    if (d) this.resetCamera();
+    return d;
+  }
 }
 
 /** TurnToFit.gain: on-screen pitch area in the other orientation divided by the current one (1 = no gain). */

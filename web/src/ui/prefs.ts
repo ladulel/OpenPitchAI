@@ -9,6 +9,8 @@ export interface Prefs {
   iconStyle: PlayerIconStyle;
   itemSize: ItemSize;
   floating: boolean;
+  /** The Co-Coach bar under the pitch. */
+  coCoachBar: boolean;
   leftHanded: boolean;
   savedTopics: string[];
   savedAgeGroups: string[];
@@ -29,7 +31,7 @@ export interface Prefs {
 const KEY = 'openpitchai.prefs';
 const systemNight = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-color-scheme: dark)').matches;
 const DEFAULTS: Prefs = {
-  night: false, iconStyle: 'TACTICAL_PAWN', itemSize: ITEM_SIZE_DEFAULT, floating: false, leftHanded: false,
+  night: false, iconStyle: 'TACTICAL_PAWN', itemSize: ITEM_SIZE_DEFAULT, floating: false, coCoachBar: true, leftHanded: false,
   savedTopics: [], savedAgeGroups: [], orientationChosen: [], seenShortcuts: false, turnFitDismissed: [], welcomeSeen: false,
   firstUseAt: 0, supportNoteAt: 0, supportNoteOff: false,
 };

@@ -121,7 +121,8 @@ test('guide: the ? button, ten topics, search, a topic, Esc and the editor menu 
   await page.goBack();
   await page.locator('.help-card', { hasText: 'Co-Coach' }).click();
   await expect(page.locator('.page[data-topic="cocoach"]')).toBeVisible();
-  await expect(page.locator('.help-item').first()).toContainText('Android app only for now');
+  await expect(page.locator('.help-item').nth(1)).toContainText('inside your browser with no key');
+  await expect(page.locator('.help-item').nth(2)).toContainText('Android app only for now');
   await expect(page.getByRole('button', { name: 'Try it' })).toHaveCount(0);
 
   if (!mobile) {

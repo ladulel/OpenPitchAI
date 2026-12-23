@@ -352,33 +352,33 @@
           "heading": "What it does",
           "text": "Co-Coach is the bar at the bottom of the editor. Describe a drill or a change and it shows a preview first, which you can accept, reject or save as a progression.",
           "web": {
-            "text": "Co-Coach is the assistant bar at the bottom of the editor in the Android app. It is in the Android app only for now, so there is nothing to switch on in the web app. A drill it draws on your phone appears here once your devices are linked."
+            "text": "Co-Coach is the bar under the pitch in the editor. Describe a drill or a change and it shows a preview first, which you can accept, reject or save as a progression. Undo takes an accepted change back. The three-dot menu hides or shows the bar."
           }
         },
         {
           "heading": "The offline engine",
           "text": "With nothing connected, the offline engine works on your phone with no key and no internet. It draws rondos, passing ladders, small-sided games, build-outs and finishing drills, and edits what is on the pitch.",
           "web": {
-            "text": "In the Android app, with nothing connected, the offline engine works with no key and no internet. It draws rondos, passing ladders, small-sided games, build-outs and finishing drills, and edits what is on the pitch."
+            "text": "Co-Coach works inside your browser with no key and no internet, and what you type is not sent anywhere. It draws rondos, passing ladders, small-sided games, build-outs and finishing drills, edits what is on the pitch and answers common coaching questions. It knows a set list of drills and changes, so it cannot hold an open conversation."
           }
         },
         {
           "heading": "Connecting your own AI",
           "text": "Choose Connect agent in the three-dot menu, pick a provider such as OpenRouter, Google Gemini, Anthropic Claude, OpenAI or Ollama on your own network, and paste your key. The key stays encrypted on your phone, is never put in exports and is only sent to the provider you picked.",
           "web": {
-            "text": "On Android you can connect your own provider, such as OpenRouter, Google Gemini, Anthropic Claude, OpenAI or Ollama, and the key stays on that phone. The web app has no key fields and sends nothing to any AI provider."
+            "text": "Connecting your own provider, such as OpenRouter, Google Gemini, Anthropic Claude, OpenAI or Ollama, is in the Android app only for now, and the key stays on that phone. The web app has no key fields and sends nothing to any AI provider."
           }
         },
         {
           "heading": "Things to try",
           "text": "Type 6v3 rondo, 20x20 yards. Then try add a dashed offside line, add 2 defenders or tidy it up. Your club game model, written in the Connect agent sheet, is used by the offline engine's answers too.",
           "web": {
-            "text": "On the web, the tools do the same job by hand. Draw a rondo with cones and players, add a dashed Line for an offside line, and use Tidy layout to straighten it up."
+            "text": "Type 6v3 rondo, 20x20 yards. Then try add a dashed offside line, add 2 defenders, make it bigger or tidy it up. On a keyboard, press / to jump to the bar."
           }
         }
       ],
       "web": {
-        "summary": "The assistant that draws and edits for you, in the Android app only for now.",
+        "summary": "Describe a drill or a change and see it on the pitch before you accept it.",
         "keywords": ["android", "web"]
       }
     },
