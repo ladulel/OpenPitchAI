@@ -13,6 +13,7 @@ import { playersLabel } from './SessionScreen';
 import { useSync } from './useSync';
 import { HEADER_LOGO, PRODUCT_NAME } from './brand';
 import { SupportFoot } from './SupportUi';
+import { downloadUrl } from './download';
 
 type Filter = 'ALL' | 'SESSIONS' | 'EXERCISES';
 
@@ -90,6 +91,7 @@ export function StartScreen(p: StartProps) {
   const recent = p.records;
   const filtered = recent.filter((r) => filter === 'ALL' || (filter === 'SESSIONS' ? r.kind === 'session' : r.kind === 'exercise'));
   const teams = sync.teams();
+  const appUrl = downloadUrl();
   const pairs = sync.pairs().filter((s) => !s.removed && !s.gone);
 
   const rowMenu = (r: LibraryRecord): (MenuItem | null)[] => [
@@ -117,6 +119,9 @@ export function StartScreen(p: StartProps) {
         <p class="start-sub t-body-medium muted">
           Free session planner. Everything saves on this device{teams.length || pairs.length ? '; teams and linked devices sync end-to-end encrypted.' : '.'}
         </p>
+        {appUrl && (
+          <a id="android-link" class="app-link t-label-large" href={appUrl} target="_blank" rel="noopener"><Icon path={ICON.download} size={18} />Get the free Android app</a>
+        )}
         <div class="choice-row">
           <button type="button" class="choice" onClick={p.onNewSession}>
             <SessionGlyph /><span class="plus"><Icon path={ICON.plus} /></span>

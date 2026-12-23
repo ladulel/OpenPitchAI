@@ -1,0 +1,13 @@
+{
+  "versionCode": 1,
+  "versionName": "1.0.0",
+  "released": "2026-12-22",
+  "minSdk": 26,
+  "downloadPage": "https://futurestarsjuba.org/openpitchai/",
+  "apkUrl": "https://futurestarsjuba.org/openpitchai/OpenPitchAI-1.0.0.apk",
+  "apkSizeBytes": 18940361,
+  "sha256": "eed95ed3e52c45165b366f7a4d5d43f7e781d1b817740da89eb171d017d807df",
+  "changelog": [
+    "First release."
+  ]
+}

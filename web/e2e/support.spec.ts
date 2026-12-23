@@ -1,9 +1,17 @@
 // "Support Future Stars": the footer link, the guide's About card, and the gentle note after an export. Always dismissible,
 // never a dialog, shown at most once every 30 days and never in the first 3 days or in a sample.
 import { expect, test, type Page } from '@playwright/test';
-import { device, importExample } from './helpers';
+import { device as plainDevice, importExample } from './helpers';
 
 const DONATE = 'https://futurestarsjuba.org/donate/';
+
+/** The shipped config.js may hide the donate link (donateUrl: ''), so these tests serve one that shows it. */
+const device: typeof plainDevice = async (browser, opts = {}, fresh, relay) => {
+  const d = await plainDevice(browser, { ...opts, serviceWorkers: 'block' }, fresh, relay);
+  await d.ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: `window.OPENPITCHAI_CONFIG = { donateUrl: '${DONATE}' };` }));
+  await d.page.reload();
+  return d;
+};
 const DAY = 24 * 3600 * 1000;
 
 /** Pretends this browser first opened the app [days] ago. */

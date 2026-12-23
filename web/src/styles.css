@@ -69,6 +69,9 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .brand-tile { width: 36px; height: 36px; border-radius: 9px; flex: none; }
 .wordmark b { color: var(--accent); font-weight: inherit; }
 .start-sub { margin-bottom: 20px; }
+.start-sub:has(+ .app-link) { margin-bottom: 8px; }
+.app-link { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin-bottom: 16px; padding: 0 16px; border-radius: 24px; color: var(--accent); background: var(--accent-soft); text-decoration: none; }
+.app-link:hover { text-decoration: underline; }
 .choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .choice {
   position: relative; text-align: left; min-height: 184px; border-radius: 24px; padding: 16px; display: flex; flex-direction: column;
