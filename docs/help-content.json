@@ -359,14 +359,14 @@
           "heading": "The offline engine",
           "text": "With nothing connected, the offline engine works on your phone with no key and no internet. It draws rondos, passing ladders, small-sided games, build-outs and finishing drills, and edits what is on the pitch.",
           "web": {
-            "text": "Co-Coach works inside your browser with no key and no internet, and what you type is not sent anywhere. It draws rondos, passing ladders, small-sided games, build-outs and finishing drills, edits what is on the pitch and answers common coaching questions. It knows a set list of drills and changes, so it cannot hold an open conversation."
+            "text": "With nothing connected, the offline engine works inside your browser with no key and no internet, and what you type is not sent anywhere. It draws rondos, passing ladders, small-sided games, build-outs and finishing drills, edits what is on the pitch and answers common coaching questions. It knows a set list of drills and changes, so for open conversation connect your own AI."
           }
         },
         {
           "heading": "Connecting your own AI",
           "text": "Choose Connect agent in the three-dot menu, pick a provider such as OpenRouter, Google Gemini, Anthropic Claude, OpenAI or Ollama on your own network, and paste your key. The key stays encrypted on your phone, is never put in exports and is only sent to the provider you picked.",
           "web": {
-            "text": "Connecting your own provider, such as OpenRouter, Google Gemini, Anthropic Claude, OpenAI or Ollama, is in the Android app only for now, and the key stays on that phone. The web app has no key fields and sends nothing to any AI provider."
+            "text": "Choose Connect your AI in the three-dot menu, pick OpenRouter, Google Gemini, Anthropic Claude or OpenAI, paste your key and choose a model. Your prompts and the drill on the pitch then go straight from your browser to that provider, which may charge you. The key is forgotten when you close the tab unless you choose to remember it on this device, and it is never put in exports or team sync. Ollama works in the Android app only."
           }
         },
         {

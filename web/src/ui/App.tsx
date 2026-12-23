@@ -54,6 +54,7 @@ export function App() {
     const off = onLibraryChange(() => { void refresh(); });
     const onHash = () => { setRoute(readHash()); setJoinLink(readJoinLink()); };
     addEventListener('hashchange', onHash);
+    if (JSON.stringify(readHash()) !== JSON.stringify(route)) onHash(); // the address changed before anyone was listening
     return () => { off(); removeEventListener('hashchange', onHash); };
   }, []);
   // The three welcome cards: only a truly fresh browser profile (never seen, empty library) at the start screen.

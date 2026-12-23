@@ -1,6 +1,6 @@
 # OpenPitchAI privacy policy
 
-Effective 16 December 2026. Applies to the OpenPitchAI Android app and the OpenPitchAI web app.
+Effective 23 December 2026. Applies to the OpenPitchAI Android app and the OpenPitchAI web app.
 
 OpenPitchAI is a free, open-source soccer session planner. It has **no accounts, no ads, no analytics and no
 tracking**. We (the OpenPitchAI project) do not collect, sell or share personal data. This page explains every case
@@ -39,8 +39,8 @@ Sync is off until you create or join a team or link a device.
 ## 3. Optional AI Co-Coach: bring your own key
 
 The Co-Coach's built-in engine is part of the Android app and the web app. It runs on your device, works offline and
-sends nothing anywhere. Connecting an AI provider is in the Android app only. If you connect one yourself (OpenRouter,
-Google Gemini, Anthropic Claude, OpenAI or a local Ollama server):
+sends nothing anywhere. If you connect an AI provider yourself (OpenRouter, Google Gemini, Anthropic Claude or OpenAI, and
+in the Android app also a local Ollama server):
 
 - Your prompt, the drill on screen (positions, labels and notes) and short coaching context are sent **directly from
   your device to the provider you chose**, using your own API key. OpenPitchAI has no server in between and sees none
@@ -48,8 +48,11 @@ Google Gemini, Anthropic Claude, OpenAI or a local Ollama server):
 - That provider handles the data under **its own terms and privacy policy**. Check them before connecting.
 - A local Ollama server keeps everything on your own network. On-device Gemini Nano (offered only on supported
   phones) keeps everything on the phone.
-- Your API key is encrypted with the Android Keystore. It is never logged,
-  never included in exports, files or backups, and never sent anywhere except to that provider.
+- In the Android app your API key is encrypted with the Android Keystore. In the web app it is kept in the browser tab and
+  forgotten when you close the tab. If you choose **Remember the key on this device**, it stays in that browser's storage,
+  not encrypted, until you remove it, so choose this only on a device that is yours.
+- Your API key is never logged, never included in exports, files, backups or team sync, and never sent anywhere except to
+  that provider.
 
 ## 4. Camera (QR codes only)
 

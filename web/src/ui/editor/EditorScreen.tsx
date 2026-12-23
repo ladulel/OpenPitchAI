@@ -15,6 +15,7 @@ import { DOCK } from '../theme';
 import { Board } from './Board';
 import { DockMemory, DRAW_RAIL, PLACE_RAIL, PLAIN_DASHED, PLAIN_SOLID, SLOT_KEY, ToolDock, ToolRail, ToolTray, hasTray, slotOf, type Slot } from './Dock';
 import { CoCoach } from './CoCoach';
+import { ConnectSheet } from './ConnectSheet';
 import { SelectionBar } from './SelectionBar';
 import { ExerciseDetailsSheet, PitchSheet, PlayerLabelDialog, PRESET_SHORT, ShortcutsSheet, TextPromptDialog } from './Sheets';
 
@@ -115,7 +116,7 @@ export function EditorScreen(p: EditorProps) {
 
   const [labelEdit, setLabelEdit] = useState<{ x: number; y: number; id: string | null; initial: string } | null>(null);
   const [playerEdit, setPlayerEdit] = useState<string | null>(null);
-  const [sheet, setSheet] = useState<'pitch' | 'details' | 'keys' | null>(null);
+  const [sheet, setSheet] = useState<'pitch' | 'details' | 'keys' | 'ai' | null>(null);
   const [transientHint, setTransientHint] = useState<string | null>(null);
 
   const say = (msg: string, undo = true) => toast(msg, undo ? { label: 'Undo', run: () => ctrl.undo() } : undefined);
@@ -278,13 +279,14 @@ export function EditorScreen(p: EditorProps) {
     { label: night ? 'Daylight Studio' : 'Night Studio', icon: night ? ICON.sun : ICON.moon, onClick: () => setPrefs({ night: !night }) },
     { label: 'Floating tools', icon: ICON.fullscreen, toggle: pr.floating, onClick: () => setPrefs({ floating: !pr.floating }) },
     p.sample ? null : { label: 'Co-Coach bar', icon: ICON.sparkle, toggle: pr.coCoachBar, disabled: !!ctrl.diff, onClick: () => setPrefs({ coCoachBar: !pr.coCoachBar }) },
+    p.sample ? null : { label: 'Connect your AI', icon: ICON.key, disabled: !!ctrl.diff, onClick: () => setSheet('ai') },
     landscape ? { label: pr.leftHanded ? 'Right-handed rails' : 'Left-handed rails', icon: ICON.swapH, onClick: () => setPrefs({ leftHanded: !pr.leftHanded }) } : null,
     fine ? { label: 'Keyboard shortcuts', icon: ICON.keyboard, onClick: () => setSheet('keys'), hint: '?' } : null,
     ...helpItem,
   ];
 
   const co = !p.readOnly && !p.sample && pr.coCoachBar && (
-    <CoCoach ctrl={ctrl} meta={meta} setMeta={setMeta} metaNow={() => metaRef.current} snapshot={snapshotNow} onSaveProgression={p.onSaveProgression} />
+    <CoCoach ctrl={ctrl} meta={meta} setMeta={setMeta} metaNow={() => metaRef.current} snapshot={snapshotNow} onSaveProgression={p.onSaveProgression} onConnect={() => setSheet('ai')} />
   );
   /** Tools stand down while a suggestion is shown: accept or reject it first. */
   const idle = { inert: !!ctrl.diff } as object;
@@ -450,6 +452,7 @@ export function EditorScreen(p: EditorProps) {
       })()}
       {sheet === 'pitch' && <PitchSheet ctrl={ctrl} itemSize={pr.itemSize} onItemSize={(s) => setPrefs({ itemSize: s })} onPreset={onPreset} onClose={() => setSheet(null)} night={night} />}
       {sheet === 'details' && <ExerciseDetailsSheet exercise={meta} ctrl={ctrl} onChange={(e) => setMeta(e)} onClose={() => setSheet(null)} readOnly={!!p.readOnly} />}
+      {sheet === 'ai' && <ConnectSheet onClose={() => setSheet(null)} />}
       {sheet === 'keys' && <ShortcutsSheet onClose={() => setSheet(null)} />}
     </div>
   );

@@ -1,7 +1,9 @@
 // The Co-Coach bar (CoCoachUi.kt): type a drill or a change, preview it on the pitch, then accept, save or reject it.
-// The engine runs in the browser: no key, no account, and the prompt never leaves the device.
+// The offline engine answers unless the coach has connected their own AI; then the prompt and the drill go to that provider.
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { respond, SOURCE } from '../../cocoach/engine';
+import type { Turn } from '../../cocoach/agent';
+import { badge, keyFor, PROVIDER, useConnection } from '../../cocoach/connection';
+import { respond, SOURCE, type Outcome } from '../../cocoach/engine';
 import { diffChanged, diffSummary, fillEmptyDetails, type GhostDiff } from '../../cocoach/ghostdiff';
 import type { EditorController } from '../../editor/controller';
 import { fromG } from '../../model/codec';
@@ -13,6 +15,9 @@ import { FilledButton, Icon, ICON, IconButton, TextButton, clearToast, toast } f
 const NEW_DRILL = ['5v2 rondo in a 15x15 yard square', '4v4 small-sided game', '8v6 build-out with two mini-goals', 'What is a third-man run?'];
 const CHANGE = ['Add 2 defenders', 'Make it bigger', 'Tidy this up', 'Add a dashed offside line', 'Rebalance for 10 players'];
 
+/** What was said about each exercise, for follow-up questions. In memory only: a reload forgets it. */
+const threads = new Map<string, Turn[]>();
+
 interface Props {
   ctrl: EditorController;
   meta: Exercise;
@@ -21,6 +26,7 @@ interface Props {
   /** Saves pending edits and returns the exercise as it is now. */
   snapshot: () => Exercise;
   onSaveProgression?: (e: Exercise) => Promise<() => void>;
+  onConnect: () => void;
 }
 
 export function CoCoach(p: Props) {
@@ -29,11 +35,42 @@ export function CoCoach(p: Props) {
   const [reply, setReply] = useState<string | null>(null);
   const [focused, setFocused] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+  const { conn, ready } = useConnection();
+  /** Set while the AI is working; aborting it stops the request. */
+  const [job, setJob] = useState<AbortController | null>(null);
+  const running = useRef<AbortController | null>(null);
+  useEffect(() => () => running.current?.abort(), []);
 
   const send = (prompt: string) => {
-    if (!prompt.trim()) return;
+    if (!prompt.trim() || running.current) return;
+    const key = conn && keyFor(conn.provider);
+    if (conn && key) { void askAi(prompt.trim(), key); return; }
     const out = respond(prompt, ctrl.graphic);
-    if (out.kind === 'CHAT_ONLY') { setReply(out.message); setDraft(''); return; }
+    show(conn ? { ...out, note: [`Your ${PROVIDER[conn.provider].short} key is no longer in this browser, so the offline engine answered.`, out.note].filter(Boolean).join(' ') } : out);
+  };
+
+  const askAi = async (prompt: string, key: string) => {
+    const stop = new AbortController(), id = p.metaNow().id;
+    running.current = stop;
+    setJob(stop); setReply(null); setDraft('');
+    let out: (Outcome & { failed?: boolean }) | null = null;
+    try {
+      const { ask } = await import('../../cocoach/agent');
+      out = await ask(prompt, conn!, key, () => ({ meta: p.metaNow(), graphic: ctrl.graphic }), threads.get(id) ?? [], stop.signal);
+    } catch { out = { kind: 'CHAT_ONLY', message: 'The AI part of the app could not load. Check the connection and try again.', failed: true }; }
+    if (running.current === stop) running.current = null;
+    if (stop.signal.aborted) return;
+    setJob(null);
+    if (!out || out.failed) setDraft(prompt); // nothing lost: it can be sent again
+    if (!out) return;
+    if (!out.failed) threads.set(id, [...(threads.get(id) ?? []), { fromCoach: true, text: prompt }, { fromCoach: false, text: out.message }].slice(-12));
+    show(out, out.failed);
+  };
+
+  const stop = () => { running.current?.abort(); running.current = null; setJob(null); };
+
+  const show = (out: Outcome, keepDraft = false) => {
+    if (out.kind === 'CHAT_ONLY') { setReply([out.message, out.note].filter(Boolean).join('\n\n')); if (!keepDraft) setDraft(''); return; }
     ctrl.showDiff(out);
     // Nothing to accept or reject ("tidy" on a tidy drill): just say so.
     if (!diffChanged(ctrl.diff!)) { ctrl.rejectDiff(); setReply([out.message, out.note].filter(Boolean).join(' ')); setDraft(''); return; }
@@ -72,6 +109,7 @@ export function CoCoach(p: Props) {
     return <DiffBar diff={ctrl.diff} onReject={() => ctrl.rejectDiff()} onAccept={accept}
       onProgression={p.onSaveProgression && Ops.itemCount(ctrl.graphic) > 0 ? () => void saveProgression() : undefined} />;
   }
+  const using = conn && ready ? badge(conn) : SOURCE;
   const ideas = Ops.itemCount(ctrl.graphic) ? CHANGE : NEW_DRILL;
   return (
     <div class="cocoach">
@@ -84,17 +122,20 @@ export function CoCoach(p: Props) {
       ) : focused && !draft && (
         <div class="co-pop co-ideas" role="group" aria-label="Things to try">
           {/* preventDefault keeps the field focused, so the list is still there when the click lands. */}
+          <button type="button" class="co-idea co-connect t-label-large" onPointerDown={(e) => e.preventDefault()} onMouseDown={(e) => e.preventDefault()} onClick={p.onConnect}><Icon path={ICON.key} size={16} />{conn && ready ? using : 'Connect your AI'}</button>
           {ideas.map((t) => <button key={t} type="button" class="co-idea t-label-large" onPointerDown={(e) => e.preventDefault()} onMouseDown={(e) => e.preventDefault()} onClick={() => send(t)}>{t}</button>)}
         </div>
       )}
       <form class="co-form" onSubmit={(e) => { e.preventDefault(); send(draft); }}>
-        <Icon path={ICON.sparkle} size={20} class="accent" />
-        <input ref={input} id="cocoach-input" class="t-body-large" value={draft} maxLength={500} enterKeyHint="send" autocomplete="off"
-          aria-label="Ask Co-Coach for a drill or a change" placeholder="“5v2 rondo, 15x15”"
+        <button type="button" class={'co-ai' + (conn && ready ? ' on' : '')} aria-label={`Connect your AI. Now: ${using}`} title={using} onClick={p.onConnect} disabled={!!job}><Icon path={ICON.sparkle} size={20} /></button>
+        <input ref={input} id="cocoach-input" class="t-body-large" value={draft} maxLength={2000} readOnly={!!job} enterKeyHint="send" autocomplete="off"
+          aria-label="Ask Co-Coach for a drill or a change" placeholder={job ? `${PROVIDER[conn?.provider ?? 'OPENAI'].short} is thinking…` : '“5v2 rondo, 15x15”'}
           onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
           onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); if (reply) setReply(null); else input.current?.blur(); } }}
           onInput={(e) => { setDraft((e.target as HTMLInputElement).value); setReply(null); }} />
-        <button type="submit" class="co-send" aria-label="Send to Co-Coach" title="Send" disabled={!draft.trim()}><Icon path={ICON.send} size={20} /></button>
+        {job ? <button key="stop" type="button" class="co-send" aria-label="Stop" title="Stop" onClick={stop}><Icon path={ICON.stop} size={22} /></button>
+          : <button key="send" type="submit" class="co-send" aria-label="Send to Co-Coach" title="Send" disabled={!draft.trim()}><Icon path={ICON.send} size={20} /></button>}
+        {job && <span class="co-progress" role="progressbar" aria-label="Waiting for the AI" />}
       </form>
     </div>
   );
@@ -111,7 +152,7 @@ function DiffBar(p: { diff: GhostDiff; onReject: () => void; onAccept: () => voi
         <p class="t-body-medium">{o.message}</p>
         {o.kind !== 'CHAT_ONLY' && o.note && <p class="t-body-small muted">{o.note}</p>}
         <p class="co-legend t-label-medium muted">
-          <span class="added">{diff.added.size} added</span><span class="moved">{diff.movedFrom.size} moved</span><span class="removed">{diff.removedCount} removed</span><i>{SOURCE}</i>
+          <span class="added">{diff.added.size} added</span><span class="moved">{diff.movedFrom.size} moved</span><span class="removed">{diff.removedCount} removed</span><i>{o.source ?? SOURCE}</i>
         </p>
       </div>
       <div class="co-actions">

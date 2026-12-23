@@ -143,6 +143,27 @@ function readObj(spec: Spec, v: unknown, at: string): Record<string, unknown> {
   return out;
 }
 
+const LOOSE = { player: PlayerSpec, equipment: EquipmentSpec, line: LineSpec, zone: ZoneSpec, label: LabelSpec, kit: KitSpec, exercise: ExerciseSpec, graphic: GraphicSpec };
+
+/**
+ * Reads one element that did not come from a file (an AI reply): unknown and unusable fields are left out, numbers may
+ * arrive as text, and null means a required field is missing or wrong.
+ */
+export function readLoose<T>(what: keyof typeof LOOSE, v: unknown, skip: string[] = []): T | null {
+  if (typeof v !== 'object' || v === null || Array.isArray(v)) return null;
+  const src = v as Record<string, unknown>, out: Record<string, unknown> = {};
+  for (const f of LOOSE[what].fields) {
+    if (skip.includes(f.name)) continue;
+    let x = src[f.name];
+    if ((f.kind.t === 'num' || f.kind.t === 'int') && typeof x === 'string' && x.trim()) x = Number(x);
+    if (f.kind.t === 'int' && typeof x === 'number' && Number.isFinite(x)) x = Math.round(x);
+    if (f.kind.t === 'list' && Array.isArray(x)) { const of = f.kind.of; x = x.filter((i) => { try { read(of, i, ''); return true; } catch { return false; } }); }
+    try { if (x !== undefined && x !== null) { out[f.name] = read(f.kind, x, f.name); continue; } } catch { /* left out */ }
+    if (f.required) return null;
+  }
+  return out as T;
+}
+
 /** Parses and checks header and payload; unknown fields are rejected. Range checks: see validate(). */
 export function decode(text: string): OpenPitchFile {
   let json: unknown;

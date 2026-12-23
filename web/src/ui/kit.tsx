@@ -289,7 +289,7 @@ import {
   mdiFullscreen, mdiImageOutline, mdiInformationOutline, mdiKeyboardOutline, mdiLayers, mdiLink, mdiLinkOff, mdiLock, mdiLockOpenVariant, mdiLogout, mdiMinus, mdiMonitor,
   mdiNavigationVariant, mdiPalette, mdiPencil, mdiPlaylistPlus, mdiPlus, mdiPound, mdiPrinter, mdiQrcode, mdiQrcodeScan, mdiRedo, mdiRefresh, mdiRotateRight, mdiSchool,
   mdiShareVariant, mdiShieldCheckOutline, mdiSoccer, mdiSwapHorizontal, mdiSwapVertical, mdiTableRow, mdiTextBoxOutline, mdiTimerOutline, mdiTrayArrowDown, mdiTriangleOutline,
-  mdiCreationOutline, mdiSend, mdiUndo, mdiViewColumnOutline, mdiWeatherNight, mdiWeatherSunny,
+  mdiCreationOutline, mdiKeyVariant, mdiSend, mdiStop, mdiUndo, mdiViewColumnOutline, mdiWeatherNight, mdiWeatherSunny,
 } from '@mdi/js';
 
 export const ICON = {
@@ -303,5 +303,5 @@ export const ICON = {
   open: mdiFolderOpenOutline, download: mdiTrayArrowDown, removeMember: mdiAccountRemoveOutline, refresh: mdiRefresh, leave: mdiLogout, channels: mdiViewColumnOutline,
   thirds: mdiTableRow, mirrorH: mdiFlipHorizontal, mirrorV: mdiFlipVertical, view: mdiEyeOutline, person: mdiAccountCircleOutline, phone: mdiCellphone, pc: mdiMonitor,
   info: mdiInformationOutline, alert: mdiAlertCircleOutline, shield: mdiShieldCheckOutline, pin: mdiDialpad, camera: mdiCameraOutline, addPerson: mdiAccountPlusOutline,
-  admin: mdiCrownOutline, file: mdiFileDocumentOutline, timer: mdiTimerOutline, right: mdiChevronRight, help: mdiHelpCircleOutline, search: mdiMagnify, play: mdiPlay, heart: mdiHeartOutline, sparkle: mdiCreationOutline, send: mdiSend,
+  admin: mdiCrownOutline, file: mdiFileDocumentOutline, timer: mdiTimerOutline, right: mdiChevronRight, help: mdiHelpCircleOutline, search: mdiMagnify, play: mdiPlay, heart: mdiHeartOutline, sparkle: mdiCreationOutline, send: mdiSend, stop: mdiStop, key: mdiKeyVariant,
 };

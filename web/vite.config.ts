@@ -25,7 +25,8 @@ function pwa(): Plugin {
         }
       };
       walk(dist);
-      const precache = files.filter((f) => !f.endsWith('.map') && f !== '/sw.js' && f !== '/.htaccess' && !f.startsWith('/join/') && f !== '/config.js');
+      // The Claude SDK is only for coaches who connect Claude, which needs the network anyway.
+      const precache = files.filter((f) => !/^\/assets\/(claude|node\.browser)-/.test(f) && !f.endsWith('.map') && f !== '/sw.js' && f !== '/.htaccess' && !f.startsWith('/join/') && f !== '/config.js');
       const version = createHash('sha256').update(precache.join('\n')).digest('hex').slice(0, 12);
       const sw = readFileSync(join(__dirname, 'src/sw.template.js'), 'utf8')
         .replace('__VERSION__', version)

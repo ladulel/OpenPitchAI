@@ -16,8 +16,9 @@ export const SOURCE = 'Offline engine';
 
 /** CHAT_ONLY talks, EXERCISE is a whole new drill, PATCH changes the drill on the pitch. */
 export type Outcome =
-  | { kind: 'CHAT_ONLY'; message: string }
-  | { kind: 'EXERCISE' | 'PATCH'; message: string; note?: string; graphic: G; details: Details };
+  | { kind: 'CHAT_ONLY'; message: string; note?: string; source?: string }
+  /** [source] names the AI that answered; empty means this engine. */
+  | { kind: 'EXERCISE' | 'PATCH'; message: string; note?: string; source?: string; graphic: G; details: Details };
 
 const chat = (message: string): Outcome => ({ kind: 'CHAT_ONLY', message });
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
@@ -47,7 +48,7 @@ export function respond(prompt: string, live: G): Outcome {
 }
 
 /** Spacing.settle: only what the change added or moved is spread or rerouted; the coach's own layout stays put. */
-function settle(base: G, g: G): [G, SpacingReport] {
+export function settle(base: G, g: G): [G, SpacingReport] {
   const upy = PitchLayout.of(g).upy;
   const was = new Map(base.players.map((p) => [p.id, p])), old = new Map(base.lines.map((l) => [l.id, l]));
   const movable = g.players.filter((p) => { const o = was.get(p.id); return !o || Math.hypot(o.x - p.x, o.y - p.y) > 0.5 * upy; });

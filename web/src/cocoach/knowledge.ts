@@ -1,7 +1,7 @@
 // The coaching answers of TacticalKnowledgeBase.kt: a small dictionary the offline engine answers questions from.
 interface Entry { keywords: string[]; text: string }
 
-const DICTIONARY: Entry[] = [
+export const DICTIONARY: Entry[] = [
   { keywords: ['salida', 'lavolpiana', 'la volpe', 'dm drops', 'back three build', 'drop between'],
     text: 'Salida Lavolpiana: the defensive midfielder drops between the two centre-backs to make a back three in the first phase of build-up. ' +
       'The centre-backs split wide to the edges of the box, the full-backs push high and wide. Use it when the opponent presses with two forwards: ' +
@@ -39,7 +39,7 @@ const DICTIONARY: Entry[] = [
       'transition work; a full 11v11 pitch gives about 330. Smaller areas mean more pressure and touches; bigger areas mean more running and longer passes.' },
 ];
 
-const PITCH_SIZES = `- U5-U6: 3v3, no keepers, about 20 x 15 to 25 x 20. Lots of touches, 1v1.
+export const PITCH_SIZES = `- U5-U6: 3v3, no keepers, about 20 x 15 to 25 x 20. Lots of touches, 1v1.
 - U7-U8: 4v4, about 25 x 35. 1v1, 2v1, ball mastery.
 - U9-U10: 7v7, about 40 x 60 (35-45 x 55-65). Playing out from the back, 3v2.
 - U11-U12: 9v9, about 50 x 75 (45-55 x 70-80). Positional rotation, 4v4+3.

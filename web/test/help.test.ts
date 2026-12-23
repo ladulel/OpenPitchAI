@@ -86,9 +86,9 @@ describe('web wording', () => {
     const t = topicById('cocoach')!;
     expect(t.summary).not.toMatch(/Android/);
     expect(t.items[1].text).toMatch(/inside your browser with no key and no internet/);
-    expect(t.items[2].text).toMatch(/Android app only for now/);
+    expect(t.items[2].text).toMatch(/forgotten when you close the tab/);
     expect(t.trySample).toBeNull();
-    expect(t.items.map((i) => i.text).join(' ')).toMatch(/web app has no key fields/);
+    expect(t.items.map((i) => i.text).join(' ')).toMatch(/never put in exports or team sync/);
   });
 
   it('the web editing topic documents the keyboard', () => {
